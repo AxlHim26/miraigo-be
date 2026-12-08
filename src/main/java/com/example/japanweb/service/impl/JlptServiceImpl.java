@@ -56,7 +56,8 @@ public class JlptServiceImpl implements JlptService {
     @Override
     @Transactional(readOnly = true)
     public List<JlptExamListItemDTO> getPublishedExams() {
-        return jlptExamRepository.findByPublishedTrueAndContentStatusOrderByExamYearDescExamMonthDescLevelAsc(JlptContentStatus.COMPLETE).stream()
+        return jlptExamRepository.findByPublishedTrueAndContentStatusAndReviewStatusOrderByExamYearDescExamMonthDescLevelAsc(
+                        JlptContentStatus.COMPLETE, JlptReviewStatus.APPROVED).stream()
                 .map(exam -> JlptExamListItemDTO.builder()
                         .id(exam.getId())
                         .code(exam.getCode())
@@ -346,7 +347,8 @@ public class JlptServiceImpl implements JlptService {
         JlptExam exam = jlptExamRepository.findById(examId)
                 .orElseThrow(() -> new ApiException(ErrorCode.JLPT_EXAM_NOT_FOUND));
 
-        if (!exam.isPublished() || exam.getContentStatus() != JlptContentStatus.COMPLETE) {
+        if (!exam.isPublished() || exam.getContentStatus() != JlptContentStatus.COMPLETE
+                || exam.getReviewStatus() != JlptReviewStatus.APPROVED) {
             throw new ApiException(ErrorCode.JLPT_EXAM_NOT_PUBLISHED);
         }
 
@@ -663,7 +665,7 @@ public class JlptServiceImpl implements JlptService {
     public List<JlptQuestionDTO> getPracticeQuestions(String level, String sectionType, int limit) {
         List<JlptQuestion> questions;
         if ("PLACEMENT".equalsIgnoreCase(level) && "ASSESSMENT".equalsIgnoreCase(sectionType)) {
-            questions = jlptQuestionRepository.findAll();
+            questions = jlptQuestionRepository.findBySection_Exam_ReviewStatus(JlptReviewStatus.APPROVED);
         } else {
             JlptSectionType typeEnum;
             try {
@@ -671,7 +673,8 @@ public class JlptServiceImpl implements JlptService {
             } catch (IllegalArgumentException e) {
                 throw new ApiException(ErrorCode.VALIDATION_FAILED);
             }
-            questions = jlptQuestionRepository.findBySection_Exam_LevelAndSection_SectionType(level.toUpperCase(), typeEnum);
+            questions = jlptQuestionRepository.findBySection_Exam_ReviewStatusAndSection_Exam_LevelAndSection_SectionType(
+                    JlptReviewStatus.APPROVED, level.toUpperCase(), typeEnum);
         }
         
         // Shuffle to get random questions for practice

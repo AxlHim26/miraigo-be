@@ -281,6 +281,7 @@ public class JlptImportServiceImpl implements JlptImportService {
 
         // Mark exam as COMPLETE
         exam.setContentStatus(JlptContentStatus.COMPLETE);
+        exam.resetReview();
         jlptExamRepository.save(exam);
 
         return JlptParsedExamImportResultDTO.builder()
