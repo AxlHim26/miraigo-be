@@ -47,6 +47,33 @@ public class JlptExam {
     @Builder.Default
     private JlptContentStatus contentStatus = JlptContentStatus.DRAFT;
 
+    /** Null on exams that no lecturer has looked at, including rows that existed before reviews. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "review_status", length = 20)
+    private JlptReviewStatus reviewStatus;
+
+    @Column(name = "review_comment", length = 2000)
+    private String reviewComment;
+
+    /** User name rather than a foreign key, so removing an account keeps the history. */
+    @Column(name = "reviewed_by", length = 50)
+    private String reviewedBy;
+
+    @Column(name = "reviewed_at")
+    private LocalDateTime reviewedAt;
+
+    public JlptReviewStatus getReviewStatus() {
+        return reviewStatus == null ? JlptReviewStatus.PENDING : reviewStatus;
+    }
+
+    /** Changed content has to be checked again. */
+    public void resetReview() {
+        reviewStatus = JlptReviewStatus.PENDING;
+        reviewComment = null;
+        reviewedBy = null;
+        reviewedAt = null;
+    }
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

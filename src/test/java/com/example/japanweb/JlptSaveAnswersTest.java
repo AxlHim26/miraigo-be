@@ -2,7 +2,10 @@ package com.example.japanweb;
 
 import com.example.japanweb.service.JlptService;
 import com.example.japanweb.dto.request.jlpt.JlptSaveAnswersRequest;
+import com.example.japanweb.entity.JlptContentStatus;
+import com.example.japanweb.entity.JlptReviewStatus;
 import com.example.japanweb.entity.User;
+import com.example.japanweb.repository.JlptExamRepository;
 import com.example.japanweb.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +27,9 @@ class JlptSaveAnswersTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private JlptExamRepository examRepository;
+
     @Test
     void savingAnAnswerTwiceKeepsOnlyTheLatestChoice() {
         Long userId = userRepository.save(User.builder()
@@ -31,7 +37,10 @@ class JlptSaveAnswersTest {
                 .email("jlpt-save-test@example.com")
                 .passwordHash("unused")
                 .build()).getId();
-        Long examId = jlptService.getPublishedExams().get(0).getId();
+        // Learners are only offered exams a lecturer has approved.
+        var exam = examRepository.findByContentStatus(JlptContentStatus.COMPLETE).get(0);
+        exam.setReviewStatus(JlptReviewStatus.APPROVED);
+        Long examId = examRepository.save(exam).getId();
         var question = jlptService.getExamDetail(examId).getSections().get(0).getQuestions().get(0);
         Long attemptId = jlptService.startAttempt(examId, userId).getAttemptId();
 
