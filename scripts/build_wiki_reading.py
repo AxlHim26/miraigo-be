@@ -64,7 +64,7 @@ SOURCES = {
 
 def passage(key):
     s = SOURCES[key]
-    return (f"{s['text']}\\n（出典：Wikipedia「{s['title']}」"
+    return (f"{s['text']}\n（出典：Wikipedia「{s['title']}」"
             f"https://ja.wikipedia.org/?oldid={s['rev']} CC BY-SA 4.0）")
 
 
@@ -158,7 +158,7 @@ def main():
             "durationMinutes": 30,
             "problems": [{"problemNumber": "1", "questions": questions}],
         })
-        path.write_text(json.dumps(exam, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        path.write_text(json.dumps(exam, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(code, [(s["type"], sum(len(p["questions"]) for p in s["problems"])) for s in exam["sections"]])
 
 
