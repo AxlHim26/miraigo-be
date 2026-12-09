@@ -1,5 +1,6 @@
 package com.example.japanweb.service;
 
+import com.example.japanweb.dto.response.xp.LeaderboardDTO;
 import com.example.japanweb.dto.response.xp.XpSummaryDTO;
 import com.example.japanweb.entity.XpEvent;
 import com.example.japanweb.repository.XpEventRepository;
@@ -89,6 +90,33 @@ public class XpService {
         }).toList();
         return new XpSummaryDTO(total, (int) (total / XP_PER_LEVEL) + 1, (int) (total % XP_PER_LEVEL), XP_PER_LEVEL,
                 events.xpOn(userId, day), tasks);
+    }
+
+    static final int LEADERBOARD_SIZE = 10;
+
+    /** The ranking of the current week (Monday to Sunday), with the caller's place even outside the top. */
+    @Transactional(readOnly = true)
+    public LeaderboardDTO leaderboard(Long userId, String username) {
+        LocalDate monday = today().with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
+        LocalDate sunday = monday.plusDays(6);
+
+        var top = events.topBetween(monday, sunday, LEADERBOARD_SIZE);
+        List<LeaderboardDTO.Entry> entries = new java.util.ArrayList<>();
+        int rank = 0;
+        long previous = Long.MAX_VALUE;
+        for (int index = 0; index < top.size(); index++) {
+            long xp = top.get(index).getXp();
+            if (xp < previous) {
+                rank = index + 1; // learners with the same XP share a place
+                previous = xp;
+            }
+            String name = top.get(index).getUsername();
+            entries.add(new LeaderboardDTO.Entry(rank, name, xp, name.equals(username)));
+        }
+
+        long mine = events.xpBetween(userId, monday, sunday);
+        Integer myRank = mine > 0 ? (int) events.countAbove(monday, sunday, mine) + 1 : null;
+        return new LeaderboardDTO(monday, sunday, entries, new LeaderboardDTO.Me(myRank, mine));
     }
 
     private void completeTasks(Long userId) {

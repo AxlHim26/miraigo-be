@@ -78,4 +78,32 @@ class XpServiceTest {
         assertThat(summary.level()).isEqualTo(2);
         assertThat(summary.xpInLevel()).isEqualTo(40);
     }
+
+    @Test
+    void theLeaderboardRanksByWeeklyXpAndLetsTiesShareAPlace() {
+        Long first = newUser("lb-first");
+        Long tieA = newUser("lb-tie-a");
+        Long tieB = newUser("lb-tie-b");
+        Long idle = newUser("lb-idle");
+        for (long attempt = 1; attempt <= 3; attempt++) {
+            xpService.recordJlptSubmit(first, 1000 + attempt); // 3 x 15 + 30 bonus = 75
+        }
+        xpService.recordJlptSubmit(tieA, 2001L); // 45
+        xpService.recordJlptSubmit(tieB, 2002L); // 45
+
+        var board = xpService.leaderboard(tieB, "lb-tie-b");
+        var mine = board.entries().stream().filter(e -> e.username().startsWith("lb-")).toList();
+
+        assertThat(mine).extracting("username").containsExactly("lb-first", "lb-tie-a", "lb-tie-b");
+        assertThat(mine.get(1).rank()).isEqualTo(mine.get(2).rank());
+        assertThat(mine.get(0).rank()).isLessThan(mine.get(1).rank());
+        assertThat(mine.get(2).you()).isTrue();
+        assertThat(board.me().xp()).isEqualTo(45);
+        assertThat(board.me().rank()).isEqualTo(mine.get(1).rank());
+
+        var nobody = xpService.leaderboard(idle, "lb-idle");
+        assertThat(nobody.me().rank()).isNull();
+        assertThat(nobody.me().xp()).isZero();
+        assertThat(nobody.entries()).extracting("username").doesNotContain("lb-idle");
+    }
 }
