@@ -2,6 +2,7 @@ package com.example.japanweb.controller;
 
 import com.example.japanweb.dto.common.ApiResponse;
 import com.example.japanweb.dto.request.vocab.ReviewRequest;
+import com.example.japanweb.service.XpService;
 import com.example.japanweb.dto.response.vocab.ReviewResponse;
 import com.example.japanweb.dto.response.vocab.ReviewStatsDTO;
 import com.example.japanweb.dto.response.vocab.VocabCourseDTO;
@@ -39,6 +40,7 @@ public class VocabController {
     private final VocabService vocabService;
     private final SrsService srsService;
     private final UserLearningProgressRepository progressRepository;
+    private final XpService xpService;
 
     /**
      * Get all vocabulary courses with pagination.
@@ -100,9 +102,12 @@ public class VocabController {
         UserLearningProgress progress = srsService.getOrCreateProgress(
                 user.getId(), request.getVocabId());
 
+        boolean firstTime = progress.getLastReviewedAt() == null;
+
         // Process the review with SRS
         SrsService.Rating rating = SrsService.Rating.fromValue(request.getRating());
         progress = srsService.processReview(progress, rating);
+        xpService.recordVocabReview(user.getId(), request.getVocabId(), firstTime);
 
         ReviewResponse response = ReviewResponse.builder()
                 .vocabId(request.getVocabId())

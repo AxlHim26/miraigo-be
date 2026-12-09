@@ -35,6 +35,7 @@ public class JlptServiceImpl implements JlptService {
     private final JlptSectionAttemptRepository jlptSectionAttemptRepository;
     private final JlptExamAssetRepository jlptExamAssetRepository;
     private final UserRepository userRepository;
+    private final com.example.japanweb.service.XpService xpService;
 
     @Override
     @Transactional(readOnly = true)
@@ -266,6 +267,7 @@ public class JlptServiceImpl implements JlptService {
         attempt.setTotalScaledScore(computed.score().total());
         attempt.setPassed(computed.score().passed());
         jlptAttemptRepository.save(attempt);
+        xpService.recordJlptSubmit(userId, attempt.getId());
 
         return JlptSubmitAttemptResponseDTO.builder()
                 .attemptId(attempt.getId())
