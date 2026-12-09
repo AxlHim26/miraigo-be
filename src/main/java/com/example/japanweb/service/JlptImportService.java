@@ -11,5 +11,12 @@ public interface JlptImportService {
 
     JlptParsedExamImportResultDTO importParsedExam(JlptParsedExamImportRequest request);
 
+    /**
+     * Adds only the section types the exam does not have yet, leaving existing
+     * sections, questions and attempts untouched. Resets the review status when
+     * something was added.
+     */
+    JlptParsedExamImportResultDTO addMissingSections(JlptParsedExamImportRequest request);
+
     JlptParsedExamImportResultDTO importCommunityExam(com.example.japanweb.dto.request.jlpt.JlptCommunityExamImportRequest request);
 }

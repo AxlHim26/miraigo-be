@@ -13,6 +13,7 @@ public record ExamReviewDetailDTO(ExamReviewItemDTO exam, List<Section> sections
             Integer number,
             String prompt,
             String passageText,
+            String audioUrl,
             List<Option> options,
             String correctOptionKey,
             String explanation

@@ -121,6 +121,12 @@ public class JlptMockExamSeedServiceImpl implements JlptMockExamSeedService {
         JlptExam exam = ensureExam(definition);
 
         if (!needsImport(exam)) {
+            JlptParsedExamImportResultDTO added = jlptImportService.addMissingSections(request);
+            if (added.getImportedSections() > 0) {
+                log.info("Added {} missing section(s) ({} questions) to JLPT mock exam '{}'.",
+                        added.getImportedSections(), added.getImportedQuestions(), exam.getCode());
+                return true;
+            }
             log.debug("JLPT mock exam '{}' is already complete; skipping {}.", exam.getCode(), resource.getFilename());
             return false;
         }

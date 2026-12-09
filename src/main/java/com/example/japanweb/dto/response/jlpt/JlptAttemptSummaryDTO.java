@@ -16,6 +16,7 @@ public class JlptAttemptSummaryDTO {
     private String level;
     private JlptAttemptStatus status;
     private Integer totalScaledScore;
+    private Integer maxScaledScore;
     private Boolean passed;
     private LocalDateTime startedAt;
     private LocalDateTime submittedAt;

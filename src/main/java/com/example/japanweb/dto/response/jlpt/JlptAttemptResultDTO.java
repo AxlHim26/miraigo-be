@@ -14,6 +14,10 @@ public class JlptAttemptResultDTO {
     private String examTitle;
     private String level;
     private Integer totalScaledScore;
+    private Integer maxScaledScore;
+    private Integer passMark;
     private Boolean passed;
+    private List<JlptScoreGroupDTO> scoreGroups;
+    private List<String> missingParts;
     private List<JlptAttemptSectionResultDTO> sections;
 }

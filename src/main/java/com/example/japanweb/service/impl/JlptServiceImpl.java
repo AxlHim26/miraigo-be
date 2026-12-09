@@ -6,6 +6,7 @@ import com.example.japanweb.entity.*;
 import com.example.japanweb.exception.ApiException;
 import com.example.japanweb.exception.ErrorCode;
 import com.example.japanweb.repository.*;
+import com.example.japanweb.service.JlptScoring;
 import com.example.japanweb.service.JlptService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,26 +22,8 @@ public class JlptServiceImpl implements JlptService {
 
     private static final int MAX_SECTION_SCALE = 60;
 
-    /**
-     * Per-level pass thresholds based on the official JLPT scoring rubric.
-     * All levels use a 3-section model scaled to 60 points each (180 max).
-     *
-     * <ul>
-     *   <li>N1/N2: total ≥ 100, each section ≥ 19</li>
-     *   <li>N3:    total ≥ 95,  each section ≥ 19</li>
-     *   <li>N4/N5: total ≥ 90,  each section ≥ 38</li>
-     * </ul>
-     *
-     * Defaults to N4/N5 thresholds for any unrecognised level.
-     */
-    private static final Map<String, int[]> LEVEL_PASS_THRESHOLDS = Map.of(
-            "N1", new int[]{100, 19},
-            "N2", new int[]{90,  19},
-            "N3", new int[]{95,  19},
-            "N4", new int[]{90,  38},
-            "N5", new int[]{80,  38}
-    );
-    private static final int[] DEFAULT_PASS_THRESHOLDS = {90, 38};
+    /** Time the server still accepts requests after the learner's clock reaches zero, for slow networks. */
+    private static final int SUBMIT_GRACE_SECONDS = 60;
 
     private final JlptExamRepository jlptExamRepository;
     private final JlptSectionRepository jlptSectionRepository;
@@ -52,6 +35,7 @@ public class JlptServiceImpl implements JlptService {
     private final JlptSectionAttemptRepository jlptSectionAttemptRepository;
     private final JlptExamAssetRepository jlptExamAssetRepository;
     private final UserRepository userRepository;
+    private final com.example.japanweb.service.XpService xpService;
 
     @Override
     @Transactional(readOnly = true)
@@ -65,7 +49,7 @@ public class JlptServiceImpl implements JlptService {
                         .level(exam.getLevel())
                         .examYear(exam.getExamYear())
                         .examMonth(exam.getExamMonth())
-                        .totalDurationMinutes(exam.getTotalDurationMinutes())
+                        .totalDurationMinutes(durationOf(exam))
                         .build())
                 .toList();
     }
@@ -93,7 +77,7 @@ public class JlptServiceImpl implements JlptService {
                 .level(exam.getLevel())
                 .examYear(exam.getExamYear())
                 .examMonth(exam.getExamMonth())
-                .totalDurationMinutes(exam.getTotalDurationMinutes())
+                .totalDurationMinutes(durationOf(exam))
                 .assets(assets)
                 .sections(sectionDTOs)
                 .build();
@@ -108,7 +92,7 @@ public class JlptServiceImpl implements JlptService {
                 .findTopByExamIdAndUserIdAndStatusOrderByCreatedAtDesc(examId, userId, JlptAttemptStatus.IN_PROGRESS);
 
         if (existingAttempt.isPresent()) {
-            if (getRemainingSeconds(existingAttempt.get()) <= 0) {
+            if (isOver(existingAttempt.get())) {
                 autoSubmitExpiredAttempt(existingAttempt.get());
                 existingAttempt = Optional.empty();
             } else {
@@ -117,8 +101,7 @@ public class JlptServiceImpl implements JlptService {
         }
 
         LocalDateTime now = LocalDateTime.now();
-        // Add 5 minutes grace period for network latency
-        LocalDateTime expiresAt = now.plusMinutes(exam.getTotalDurationMinutes()).plusMinutes(5);
+        LocalDateTime expiresAt = now.plusMinutes(durationOf(exam));
 
         JlptAttempt attempt = jlptAttemptRepository.save(
                 JlptAttempt.builder()
@@ -137,7 +120,7 @@ public class JlptServiceImpl implements JlptService {
     @Transactional
     public JlptStartAttemptResponseDTO getAttemptSession(Long attemptId, Long userId) {
         JlptAttempt attempt = getAttemptOrThrow(attemptId, userId);
-        if (attempt.getStatus() == JlptAttemptStatus.IN_PROGRESS && getRemainingSeconds(attempt) <= 0) {
+        if (attempt.getStatus() == JlptAttemptStatus.IN_PROGRESS && isOver(attempt)) {
             autoSubmitExpiredAttempt(attempt);
             attempt = getAttemptOrThrow(attemptId, userId);
         }
@@ -170,7 +153,7 @@ public class JlptServiceImpl implements JlptService {
                 .examId(attempt.getExam().getId())
                 .status(attempt.getStatus())
                 .startedAt(attempt.getStartedAt())
-                .totalDurationMinutes(attempt.getExam().getTotalDurationMinutes())
+                .totalDurationMinutes(durationOf(attempt.getExam()))
                 .remainingSeconds(remainingSeconds)
                 .sectionAttempts(sectionAttempts)
                 .answers(answers)
@@ -196,7 +179,7 @@ public class JlptServiceImpl implements JlptService {
         }
 
         LocalDateTime now = LocalDateTime.now();
-        LocalDateTime expiresAt = now.plusMinutes(section.getDurationMinutes()).plusMinutes(2);
+        LocalDateTime expiresAt = now.plusMinutes(section.getDurationMinutes());
 
         JlptSectionAttempt sa = jlptSectionAttemptRepository.save(
                 JlptSectionAttempt.builder()
@@ -267,7 +250,7 @@ public class JlptServiceImpl implements JlptService {
     public JlptSubmitAttemptResponseDTO submitAttempt(Long attemptId, Long userId) {
         JlptAttempt attempt = getAttemptOrThrow(attemptId, userId);
         ensureAttemptInProgress(attempt);
-        if (getRemainingSeconds(attempt) <= 0) {
+        if (isOver(attempt)) {
             autoSubmitExpiredAttempt(attempt);
             return JlptSubmitAttemptResponseDTO.builder()
                     .attemptId(attempt.getId())
@@ -281,9 +264,10 @@ public class JlptServiceImpl implements JlptService {
 
         attempt.setStatus(JlptAttemptStatus.SUBMITTED);
         attempt.setSubmittedAt(LocalDateTime.now());
-        attempt.setTotalScaledScore(computed.totalScaledScore());
-        attempt.setPassed(computed.passed());
+        attempt.setTotalScaledScore(computed.score().total());
+        attempt.setPassed(computed.score().passed());
         jlptAttemptRepository.save(attempt);
+        xpService.recordJlptSubmit(userId, attempt.getId());
 
         return JlptSubmitAttemptResponseDTO.builder()
                 .attemptId(attempt.getId())
@@ -297,7 +281,7 @@ public class JlptServiceImpl implements JlptService {
     @Transactional
     public JlptAttemptResultDTO getAttemptResult(Long attemptId, Long userId) {
         JlptAttempt attempt = getAttemptOrThrow(attemptId, userId);
-        if (attempt.getStatus() == JlptAttemptStatus.IN_PROGRESS && getRemainingSeconds(attempt) <= 0) {
+        if (attempt.getStatus() == JlptAttemptStatus.IN_PROGRESS && isOver(attempt)) {
             autoSubmitExpiredAttempt(attempt);
             attempt = getAttemptOrThrow(attemptId, userId);
         }
@@ -313,8 +297,15 @@ public class JlptServiceImpl implements JlptService {
                 .examCode(attempt.getExam().getCode())
                 .examTitle(attempt.getExam().getTitle())
                 .level(attempt.getExam().getLevel())
-                .totalScaledScore(computed.totalScaledScore())
-                .passed(computed.passed())
+                .totalScaledScore(computed.score().total())
+                .maxScaledScore(computed.score().maxTotal())
+                .passMark(computed.score().passMark())
+                .passed(computed.score().passed())
+                .scoreGroups(computed.score().groups().stream()
+                        .map(group -> new JlptScoreGroupDTO(
+                                group.code(), group.score(), group.maxScore(), group.minimum(), group.passed()))
+                        .toList())
+                .missingParts(computed.score().missingParts())
                 .sections(computed.sections())
                 .build();
     }
@@ -324,22 +315,28 @@ public class JlptServiceImpl implements JlptService {
     public List<JlptAttemptSummaryDTO> getAttemptHistory(Long userId) {
         return jlptAttemptRepository.findByUserIdOrderByCreatedAtDesc(userId).stream()
                 .peek(attempt -> {
-                    if (attempt.getStatus() == JlptAttemptStatus.IN_PROGRESS && getRemainingSeconds(attempt) <= 0) {
+                    if (attempt.getStatus() == JlptAttemptStatus.IN_PROGRESS && isOver(attempt)) {
                         autoSubmitExpiredAttempt(attempt);
                     }
                 })
-                .map(attempt -> JlptAttemptSummaryDTO.builder()
-                        .attemptId(attempt.getId())
-                        .examId(attempt.getExam().getId())
-                        .examCode(attempt.getExam().getCode())
-                        .examTitle(attempt.getExam().getTitle())
-                        .level(attempt.getExam().getLevel())
-                        .status(attempt.getStatus())
-                        .totalScaledScore(attempt.getTotalScaledScore())
-                        .passed(attempt.getPassed())
-                        .startedAt(attempt.getStartedAt())
-                        .submittedAt(attempt.getSubmittedAt())
-                        .build())
+                .map(attempt -> {
+                    // Recomputed so that attempts stored under earlier rules agree with their result screen.
+                    JlptScoring.Result score = attempt.getStatus() == JlptAttemptStatus.SUBMITTED
+                            ? computeResult(attempt).score() : null;
+                    return JlptAttemptSummaryDTO.builder()
+                            .attemptId(attempt.getId())
+                            .examId(attempt.getExam().getId())
+                            .examCode(attempt.getExam().getCode())
+                            .examTitle(attempt.getExam().getTitle())
+                            .level(attempt.getExam().getLevel())
+                            .status(attempt.getStatus())
+                            .totalScaledScore(score == null ? null : score.total())
+                            .maxScaledScore(score == null ? null : score.maxTotal())
+                            .passed(score == null ? null : score.passed())
+                            .startedAt(attempt.getStartedAt())
+                            .submittedAt(attempt.getSubmittedAt())
+                            .build();
+                })
                 .toList();
     }
 
@@ -378,22 +375,33 @@ public class JlptServiceImpl implements JlptService {
     }
 
     private void ensureAttemptNotExpired(JlptAttempt attempt) {
-        if (getRemainingSeconds(attempt) <= 0) {
+        if (isOver(attempt)) {
             autoSubmitExpiredAttempt(attempt);
             throw new ApiException(ErrorCode.JLPT_EXPIRED);
         }
     }
 
+    /** When the learner's clock reaches zero. */
+    private LocalDateTime deadlineOf(JlptAttempt attempt) {
+        return attempt.getExpiresAt() != null
+                ? attempt.getExpiresAt()
+                : attempt.getStartedAt().plusMinutes(durationOf(attempt.getExam()));
+    }
+
     private int getRemainingSeconds(JlptAttempt attempt) {
-        LocalDateTime now = LocalDateTime.now();
-        if (attempt.getExpiresAt() != null) {
-            long remaining = Duration.between(now, attempt.getExpiresAt()).getSeconds();
-            return Math.max(0, (int) remaining);
-        }
-        long elapsedSeconds = Duration.between(attempt.getStartedAt(), now).getSeconds();
-        // Give 5 minutes grace period for legacy attempts without expiresAt
-        int totalSeconds = (attempt.getExam().getTotalDurationMinutes() + 5) * 60;
-        return Math.max(0, (int) (totalSeconds - elapsedSeconds));
+        return Math.max(0, (int) Duration.between(LocalDateTime.now(), deadlineOf(attempt)).getSeconds());
+    }
+
+    private boolean isOver(JlptAttempt attempt) {
+        return LocalDateTime.now().isAfter(deadlineOf(attempt).plusSeconds(SUBMIT_GRACE_SECONDS));
+    }
+
+    /** The sum of the section times; the figure stored on the exam may include sections it does not have. */
+    private int durationOf(JlptExam exam) {
+        int sections = jlptSectionRepository.findByExamIdOrderBySectionOrderAsc(exam.getId()).stream()
+                .mapToInt(JlptSection::getDurationMinutes)
+                .sum();
+        return sections > 0 ? sections : exam.getTotalDurationMinutes();
     }
 
     private int getSectionRemainingSeconds(JlptSectionAttempt sa) {
@@ -406,7 +414,7 @@ public class JlptServiceImpl implements JlptService {
             return Math.max(0, (int) remaining);
         }
         long elapsedSeconds = Duration.between(sa.getStartedAt(), now).getSeconds();
-        int totalSeconds = (sa.getSection().getDurationMinutes() + 2) * 60; // 2 min grace
+        int totalSeconds = sa.getSection().getDurationMinutes() * 60;
         return Math.max(0, (int) (totalSeconds - elapsedSeconds));
     }
 
@@ -418,8 +426,8 @@ public class JlptServiceImpl implements JlptService {
         ComputedResult computed = computeResult(attempt);
         attempt.setStatus(JlptAttemptStatus.SUBMITTED);
         attempt.setSubmittedAt(LocalDateTime.now());
-        attempt.setTotalScaledScore(computed.totalScaledScore());
-        attempt.setPassed(computed.passed());
+        attempt.setTotalScaledScore(computed.score().total());
+        attempt.setPassed(computed.score().passed());
         jlptAttemptRepository.save(attempt);
     }
 
@@ -462,7 +470,7 @@ public class JlptServiceImpl implements JlptService {
         Long examId = attempt.getExam().getId();
         List<JlptSection> sections = jlptSectionRepository.findByExamIdOrderBySectionOrderAsc(examId);
         if (sections.isEmpty()) {
-            return new ComputedResult(List.of(), 0, false);
+            return new ComputedResult(List.of(), JlptScoring.score(attempt.getExam().getLevel(), Map.of()));
         }
 
         List<Long> sectionIds = sections.stream().map(JlptSection::getId).toList();
@@ -479,30 +487,18 @@ public class JlptServiceImpl implements JlptService {
             questionsBySectionId.computeIfAbsent(sectionId, ignored -> new ArrayList<>()).add(question);
         }
 
-        // Resolve pass thresholds for the exam's JLPT level.
-        String level = attempt.getExam().getLevel();
-        int[] thresholds = LEVEL_PASS_THRESHOLDS.getOrDefault(level, DEFAULT_PASS_THRESHOLDS);
-        int passTotal = thresholds[0];
-        int passMinSection = thresholds[1];
-
         List<JlptAttemptSectionResultDTO> sectionResults = new ArrayList<>();
-        int totalScaled = 0;
-        boolean meetsSectionRule = true;
+        Map<JlptSectionType, JlptScoring.Points> points = new EnumMap<>(JlptSectionType.class);
 
         for (JlptSection section : sections) {
             List<JlptQuestion> sectionQuestions = questionsBySectionId.getOrDefault(section.getId(), List.of());
-            SectionScoring sectionScoring = scoreSection(section, sectionQuestions, answerKeyByQuestionId, attemptAnswerByQuestionId, optionsByQuestionId);
-
-            totalScaled += sectionScoring.scaledScore();
-            if (sectionScoring.scaledScore() < passMinSection) {
-                meetsSectionRule = false;
-            }
-
-            sectionResults.add(sectionScoring.sectionResult());
+            JlptAttemptSectionResultDTO result = scoreSection(section, sectionQuestions, answerKeyByQuestionId, attemptAnswerByQuestionId, optionsByQuestionId).sectionResult();
+            points.merge(section.getSectionType(), new JlptScoring.Points(result.getRawScore(), result.getRawMaxScore()),
+                    (first, second) -> new JlptScoring.Points(first.correct() + second.correct(), first.available() + second.available()));
+            sectionResults.add(result);
         }
 
-        boolean passed = totalScaled >= passTotal && meetsSectionRule;
-        return new ComputedResult(sectionResults, totalScaled, passed);
+        return new ComputedResult(sectionResults, JlptScoring.score(attempt.getExam().getLevel(), points));
     }
 
     private SectionScoring scoreSection(
@@ -654,7 +650,7 @@ public class JlptServiceImpl implements JlptService {
         return result;
     }
 
-    private record ComputedResult(List<JlptAttemptSectionResultDTO> sections, int totalScaledScore, boolean passed) {
+    private record ComputedResult(List<JlptAttemptSectionResultDTO> sections, JlptScoring.Result score) {
     }
 
     private record SectionScoring(JlptAttemptSectionResultDTO sectionResult, int scaledScore) {

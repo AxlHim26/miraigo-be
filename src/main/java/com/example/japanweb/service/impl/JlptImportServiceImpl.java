@@ -147,6 +147,16 @@ public class JlptImportServiceImpl implements JlptImportService {
     @Override
     @Transactional
     public JlptParsedExamImportResultDTO importParsedExam(JlptParsedExamImportRequest request) {
+        return doImport(request, false);
+    }
+
+    @Override
+    @Transactional
+    public JlptParsedExamImportResultDTO addMissingSections(JlptParsedExamImportRequest request) {
+        return doImport(request, true);
+    }
+
+    private JlptParsedExamImportResultDTO doImport(JlptParsedExamImportRequest request, boolean additive) {
         String examCode = request.getExamCode();
         if (examCode == null || examCode.isBlank()) {
             throw new IllegalArgumentException("examCode is required");
@@ -157,8 +167,16 @@ public class JlptImportServiceImpl implements JlptImportService {
 
         List<String> warnings = new ArrayList<>();
 
+        Set<JlptSectionType> existingTypes = new HashSet<>();
+        int sectionOrder = 1;
+
         // If replacing, delete existing sections (cascades to questions, options, answer keys)
-        if (request.isReplaceExisting()) {
+        if (additive) {
+            for (JlptSection existing : jlptSectionRepository.findByExamIdOrderBySectionOrderAsc(exam.getId())) {
+                existingTypes.add(existing.getSectionType());
+                sectionOrder = Math.max(sectionOrder, existing.getSectionOrder() + 1);
+            }
+        } else if (request.isReplaceExisting()) {
             jlptSectionRepository.deleteByExamId(exam.getId());
             entityManager.flush(); // ensure delete is sent to DB before inserts
         } else {
@@ -171,7 +189,6 @@ public class JlptImportServiceImpl implements JlptImportService {
         int importedSections = 0;
         int importedQuestions = 0;
         int skippedQuestions = 0;
-        int sectionOrder = 1;
 
         record SectionData(JlptSectionType type, String title, int duration, List<ParsedProblem> problems) {}
         List<SectionData> sDatas = new ArrayList<>();
@@ -180,9 +197,15 @@ public class JlptImportServiceImpl implements JlptImportService {
             String parsedType = parsedSection.getType();
             List<ParsedProblem> problems = parsedSection.getProblems() == null ? List.of() : parsedSection.getProblems();
             
-            if ("GRAMMAR_READING".equals(parsedType)) {
+            Integer parsedDuration = parsedSection.getDurationMinutes();
+
+            if ("READING".equals(parsedType)) {
+                sDatas.add(new SectionData(JlptSectionType.READING_COMPREHENSION, "読解",
+                        parsedDuration != null ? parsedDuration : 30, problems));
+            } else if ("GRAMMAR_READING".equals(parsedType)) {
                 int split = Math.min(3, problems.size());
-                int gDur = (exam.getLevel().equals("N4") || exam.getLevel().equals("N5")) ? 20 : 25;
+                int gDur = parsedDuration != null ? parsedDuration
+                        : (exam.getLevel().equals("N4") || exam.getLevel().equals("N5")) ? 20 : 25;
                 int rDur = (exam.getLevel().equals("N4") || exam.getLevel().equals("N5")) ? 30 : 35;
                 
                 sDatas.add(new SectionData(JlptSectionType.GRAMMAR_KNOWLEDGE, "言語知識（文法）", gDur, problems.subList(0, split)));
@@ -191,7 +214,7 @@ public class JlptImportServiceImpl implements JlptImportService {
                 sDatas.add(new SectionData(
                     mapSectionType(parsedType),
                     sectionTitle(parsedType),
-                    sectionDuration(parsedType, exam.getLevel()),
+                    parsedDuration != null ? parsedDuration : sectionDuration(parsedType, exam.getLevel()),
                     problems
                 ));
             }
@@ -204,8 +227,12 @@ public class JlptImportServiceImpl implements JlptImportService {
             String sectionTitle = sd.title();
             int durationMinutes = sd.duration();
 
-            // Skip LISTENING — no audio data available
-            if (sectionType == JlptSectionType.LISTENING) {
+            if (existingTypes.contains(sectionType)) {
+                continue;
+            }
+
+            // A listening section is useless without audio, so skip it when none is given
+            if (sectionType == JlptSectionType.LISTENING && !hasAudio(sd.problems())) {
                 warnings.add("LISTENING section skipped — no audio data available for import");
                 continue;
             }
@@ -251,6 +278,8 @@ public class JlptImportServiceImpl implements JlptImportService {
                                 .section(section)
                                 .questionNumber(questionNumber)
                                 .prompt(pq.getPrompt().trim())
+                                .passageText(blankToNull(pq.getPassage()))
+                                .audioUrl(blankToNull(pq.getAudioUrl()))
                                 .explanation(pq.getExplanation() != null ? pq.getExplanation().trim() : null)
                                 .build()
                 );
@@ -279,10 +308,12 @@ public class JlptImportServiceImpl implements JlptImportService {
             }
         }
 
-        // Mark exam as COMPLETE
-        exam.setContentStatus(JlptContentStatus.COMPLETE);
-        exam.resetReview();
-        jlptExamRepository.save(exam);
+        // Additive runs that added nothing leave the exam (and its review state) alone
+        if (!additive || importedSections > 0) {
+            exam.setContentStatus(JlptContentStatus.COMPLETE);
+            exam.resetReview();
+            jlptExamRepository.save(exam);
+        }
 
         return JlptParsedExamImportResultDTO.builder()
                 .examId(exam.getId())
@@ -295,6 +326,20 @@ public class JlptImportServiceImpl implements JlptImportService {
     }
 
     // ── helpers ──────────────────────────────────────────────────────────────
+
+    private boolean hasAudio(List<ParsedProblem> problems) {
+        if (problems == null) {
+            return false;
+        }
+        return problems.stream()
+                .filter(p -> p.getQuestions() != null)
+                .flatMap(p -> p.getQuestions().stream())
+                .anyMatch(q -> q.getAudioUrl() != null && !q.getAudioUrl().isBlank());
+    }
+
+    private String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
 
     private boolean isValidQuestion(ParsedQuestion q, List<String> warnings) {
         if (q.getNumber() == null || q.getPrompt() == null || q.getPrompt().isBlank()) {

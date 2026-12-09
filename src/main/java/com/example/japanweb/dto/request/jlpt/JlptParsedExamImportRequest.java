@@ -34,8 +34,10 @@ public class JlptParsedExamImportRequest {
     @Data
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ParsedSection {
-        /** VOCABULARY, GRAMMAR_READING, or LISTENING */
+        /** VOCABULARY, GRAMMAR_READING, READING, or LISTENING */
         private String type;
+        /** Optional: overrides the default section time limit. */
+        private Integer durationMinutes;
         private List<ParsedProblem> problems;
     }
 
@@ -51,6 +53,10 @@ public class JlptParsedExamImportRequest {
     public static class ParsedQuestion {
         private String number;
         private String prompt;
+        /** Optional passage shown above the question (reading comprehension). */
+        private String passage;
+        /** Optional audio file (listening); relative to the API host or absolute. */
+        private String audioUrl;
         private String explanation;
         private List<ParsedOption> options;
         private String correctAnswer;
