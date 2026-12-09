@@ -12,10 +12,22 @@
               "number": "1",
               "prompt": "それは　（くるま）　です。",
               "options": [
-                { "key": "1", "text": "車" },
-                { "key": "2", "text": "東" },
-                { "key": "3", "text": "重" },
-                { "key": "4", "text": "里" }
+                {
+                  "key": "1",
+                  "text": "車"
+                },
+                {
+                  "key": "2",
+                  "text": "東"
+                },
+                {
+                  "key": "3",
+                  "text": "重"
+                },
+                {
+                  "key": "4",
+                  "text": "里"
+                }
               ],
               "correctAnswer": "1"
             },
@@ -23,10 +35,22 @@
               "number": "2",
               "prompt": "あたらしい　（ほん）　を　かいました。",
               "options": [
-                { "key": "1", "text": "体" },
-                { "key": "2", "text": "木" },
-                { "key": "3", "text": "本" },
-                { "key": "4", "text": "休" }
+                {
+                  "key": "1",
+                  "text": "体"
+                },
+                {
+                  "key": "2",
+                  "text": "木"
+                },
+                {
+                  "key": "3",
+                  "text": "本"
+                },
+                {
+                  "key": "4",
+                  "text": "休"
+                }
               ],
               "correctAnswer": "3"
             },
@@ -34,10 +58,22 @@
               "number": "3",
               "prompt": "まいにち　（みず）　を　のみます。",
               "options": [
-                { "key": "1", "text": "氷" },
-                { "key": "2", "text": "水" },
-                { "key": "3", "text": "永" },
-                { "key": "4", "text": "泳" }
+                {
+                  "key": "1",
+                  "text": "氷"
+                },
+                {
+                  "key": "2",
+                  "text": "水"
+                },
+                {
+                  "key": "3",
+                  "text": "永"
+                },
+                {
+                  "key": "4",
+                  "text": "泳"
+                }
               ],
               "correctAnswer": "2"
             },
@@ -45,10 +81,22 @@
               "number": "4",
               "prompt": "きのう　（やま）　に　のぼりました。",
               "options": [
-                { "key": "1", "text": "川" },
-                { "key": "2", "text": "海" },
-                { "key": "3", "text": "山" },
-                { "key": "4", "text": "出" }
+                {
+                  "key": "1",
+                  "text": "川"
+                },
+                {
+                  "key": "2",
+                  "text": "海"
+                },
+                {
+                  "key": "3",
+                  "text": "山"
+                },
+                {
+                  "key": "4",
+                  "text": "出"
+                }
               ],
               "correctAnswer": "3"
             },
@@ -56,16 +104,29 @@
               "number": "5",
               "prompt": "（あさ）　ごはんを　たべます。",
               "options": [
-                { "key": "1", "text": "夕" },
-                { "key": "2", "text": "昼" },
-                { "key": "3", "text": "朝" },
-                { "key": "4", "text": "夜" }
+                {
+                  "key": "1",
+                  "text": "夕"
+                },
+                {
+                  "key": "2",
+                  "text": "昼"
+                },
+                {
+                  "key": "3",
+                  "text": "朝"
+                },
+                {
+                  "key": "4",
+                  "text": "夜"
+                }
               ],
               "correctAnswer": "3"
             }
           ]
         }
-      ]
+      ],
+      "durationMinutes": 20
     },
     {
       "type": "GRAMMAR_READING",
@@ -77,10 +138,22 @@
               "number": "6",
               "prompt": "きのうは　とても　___　です。",
               "options": [
-                { "key": "1", "text": "さむい" },
-                { "key": "2", "text": "さむかった" },
-                { "key": "3", "text": "さむくない" },
-                { "key": "4", "text": "さむくなかった" }
+                {
+                  "key": "1",
+                  "text": "さむい"
+                },
+                {
+                  "key": "2",
+                  "text": "さむかった"
+                },
+                {
+                  "key": "3",
+                  "text": "さむくない"
+                },
+                {
+                  "key": "4",
+                  "text": "さむくなかった"
+                }
               ],
               "correctAnswer": "2"
             },
@@ -88,10 +161,22 @@
               "number": "7",
               "prompt": "わたしは　コーヒー___　のみます。",
               "options": [
-                { "key": "1", "text": "が" },
-                { "key": "2", "text": "を" },
-                { "key": "3", "text": "に" },
-                { "key": "4", "text": "で" }
+                {
+                  "key": "1",
+                  "text": "が"
+                },
+                {
+                  "key": "2",
+                  "text": "を"
+                },
+                {
+                  "key": "3",
+                  "text": "に"
+                },
+                {
+                  "key": "4",
+                  "text": "で"
+                }
               ],
               "correctAnswer": "2"
             },
@@ -99,10 +184,22 @@
               "number": "8",
               "prompt": "がっこう___　いきます。",
               "options": [
-                { "key": "1", "text": "を" },
-                { "key": "2", "text": "が" },
-                { "key": "3", "text": "に" },
-                { "key": "4", "text": "で" }
+                {
+                  "key": "1",
+                  "text": "を"
+                },
+                {
+                  "key": "2",
+                  "text": "が"
+                },
+                {
+                  "key": "3",
+                  "text": "に"
+                },
+                {
+                  "key": "4",
+                  "text": "で"
+                }
               ],
               "correctAnswer": "3"
             },
@@ -110,10 +207,22 @@
               "number": "9",
               "prompt": "でんしゃ___　かいしゃに　いきます。",
               "options": [
-                { "key": "1", "text": "を" },
-                { "key": "2", "text": "に" },
-                { "key": "3", "text": "が" },
-                { "key": "4", "text": "で" }
+                {
+                  "key": "1",
+                  "text": "を"
+                },
+                {
+                  "key": "2",
+                  "text": "に"
+                },
+                {
+                  "key": "3",
+                  "text": "が"
+                },
+                {
+                  "key": "4",
+                  "text": "で"
+                }
               ],
               "correctAnswer": "4"
             },
@@ -121,10 +230,22 @@
               "number": "10",
               "prompt": "にほんごを　___　ください。",
               "options": [
-                { "key": "1", "text": "おしえて" },
-                { "key": "2", "text": "おしえ" },
-                { "key": "3", "text": "おしえる" },
-                { "key": "4", "text": "おしえた" }
+                {
+                  "key": "1",
+                  "text": "おしえて"
+                },
+                {
+                  "key": "2",
+                  "text": "おしえ"
+                },
+                {
+                  "key": "3",
+                  "text": "おしえる"
+                },
+                {
+                  "key": "4",
+                  "text": "おしえた"
+                }
               ],
               "correctAnswer": "1"
             }
@@ -137,10 +258,22 @@
               "number": "11",
               "prompt": "わたしは　まいあさ　６じに　おきます。そして、コーヒーを　のみます。７じに　ごはんを　たべます。７じはんに　うちを　でます。\nもんだい：わたしは　なんじに　ごはんを　たべますか。",
               "options": [
-                { "key": "1", "text": "６じ" },
-                { "key": "2", "text": "７じ" },
-                { "key": "3", "text": "７じはん" },
-                { "key": "4", "text": "８じ" }
+                {
+                  "key": "1",
+                  "text": "６じ"
+                },
+                {
+                  "key": "2",
+                  "text": "７じ"
+                },
+                {
+                  "key": "3",
+                  "text": "７じはん"
+                },
+                {
+                  "key": "4",
+                  "text": "８じ"
+                }
               ],
               "correctAnswer": "2"
             },
@@ -148,10 +281,22 @@
               "number": "12",
               "prompt": "たなかさんは　まいにち　えいごを　べんきょうします。えいごが　すきです。\nもんだい：たなかさんは　なにが　すきですか。",
               "options": [
-                { "key": "1", "text": "にほんご" },
-                { "key": "2", "text": "えいご" },
-                { "key": "3", "text": "すうがく" },
-                { "key": "4", "text": "れきし" }
+                {
+                  "key": "1",
+                  "text": "にほんご"
+                },
+                {
+                  "key": "2",
+                  "text": "えいご"
+                },
+                {
+                  "key": "3",
+                  "text": "すうがく"
+                },
+                {
+                  "key": "4",
+                  "text": "れきし"
+                }
               ],
               "correctAnswer": "2"
             },
@@ -159,10 +304,22 @@
               "number": "13",
               "prompt": "きのうは　あめでした。だから、うちで　ほんを　よみました。\nもんだい：きのうの　てんきは　どうでしたか。",
               "options": [
-                { "key": "1", "text": "はれでした" },
-                { "key": "2", "text": "くもりでした" },
-                { "key": "3", "text": "あめでした" },
-                { "key": "4", "text": "ゆきでした" }
+                {
+                  "key": "1",
+                  "text": "はれでした"
+                },
+                {
+                  "key": "2",
+                  "text": "くもりでした"
+                },
+                {
+                  "key": "3",
+                  "text": "あめでした"
+                },
+                {
+                  "key": "4",
+                  "text": "ゆきでした"
+                }
               ],
               "correctAnswer": "3"
             },
@@ -170,10 +327,22 @@
               "number": "14",
               "prompt": "わたしの　へやは　あかるいです。まどが　おおきいです。\nもんだい：へやは　どんな　へやですか。",
               "options": [
-                { "key": "1", "text": "くらい　へや" },
-                { "key": "2", "text": "あかるい　へや" },
-                { "key": "3", "text": "せまい　へや" },
-                { "key": "4", "text": "ふるい　へや" }
+                {
+                  "key": "1",
+                  "text": "くらい　へや"
+                },
+                {
+                  "key": "2",
+                  "text": "あかるい　へや"
+                },
+                {
+                  "key": "3",
+                  "text": "せまい　へや"
+                },
+                {
+                  "key": "4",
+                  "text": "ふるい　へや"
+                }
               ],
               "correctAnswer": "2"
             },
@@ -181,12 +350,397 @@
               "number": "15",
               "prompt": "やまださんは　９じに　ねます。あさは　６じに　おきます。\nもんだい：やまださんは　なんじかん　ねますか。",
               "options": [
-                { "key": "1", "text": "７じかん" },
-                { "key": "2", "text": "８じかん" },
-                { "key": "3", "text": "９じかん" },
-                { "key": "4", "text": "１０じかん" }
+                {
+                  "key": "1",
+                  "text": "７じかん"
+                },
+                {
+                  "key": "2",
+                  "text": "８じかん"
+                },
+                {
+                  "key": "3",
+                  "text": "９じかん"
+                },
+                {
+                  "key": "4",
+                  "text": "１０じかん"
+                }
               ],
               "correctAnswer": "3"
+            }
+          ]
+        }
+      ],
+      "durationMinutes": 20
+    },
+    {
+      "type": "READING",
+      "durationMinutes": 20,
+      "problems": [
+        {
+          "problemNumber": "1",
+          "questions": [
+            {
+              "number": "1",
+              "prompt": "わたしは　なんじに　うちを　でますか。",
+              "passage": "わたしは　まいあさ　７じに　おきます。それから　コーヒーを　のんで、８じに　うちを　でます。かいしゃまで　でんしゃで　３０ぷん　かかります。",
+              "explanation": "Đoạn văn: 7 giờ dậy, uống cà phê rồi 8 giờ ra khỏi nhà (「８じに　うちを　でます」).",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "７じ"
+                },
+                {
+                  "key": "2",
+                  "text": "７じはん"
+                },
+                {
+                  "key": "3",
+                  "text": "８じ"
+                },
+                {
+                  "key": "4",
+                  "text": "８じはん"
+                }
+              ],
+              "correctAnswer": "3"
+            },
+            {
+              "number": "2",
+              "prompt": "かいしゃまで　どうやって　いきますか。",
+              "passage": "わたしは　まいあさ　７じに　おきます。それから　コーヒーを　のんで、８じに　うちを　でます。かいしゃまで　でんしゃで　３０ぷん　かかります。",
+              "explanation": "「かいしゃまで　でんしゃで　３０ぷん」 nghĩa là đi làm bằng tàu điện.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "バスで"
+                },
+                {
+                  "key": "2",
+                  "text": "でんしゃで"
+                },
+                {
+                  "key": "3",
+                  "text": "あるいて"
+                },
+                {
+                  "key": "4",
+                  "text": "じてんしゃで"
+                }
+              ],
+              "correctAnswer": "2"
+            },
+            {
+              "number": "3",
+              "prompt": "やまださんは　どうして　がっこうを　やすみますか。",
+              "passage": "たなかさんへ\nきょうは　かぜを　ひいたので、がっこうを　やすみます。しゅくだいは　あした　もって　いきます。\nやまだ",
+              "explanation": "「かぜを　ひいたので、がっこうを　やすみます」: nghỉ học vì bị cảm.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "かぜを　ひいたから"
+                },
+                {
+                  "key": "2",
+                  "text": "ようじが　あるから"
+                },
+                {
+                  "key": "3",
+                  "text": "おなかが　すいたから"
+                },
+                {
+                  "key": "4",
+                  "text": "あめだから"
+                }
+              ],
+              "correctAnswer": "1"
+            },
+            {
+              "number": "4",
+              "prompt": "しゅくだいは　いつ　もって　いきますか。",
+              "passage": "たなかさんへ\nきょうは　かぜを　ひいたので、がっこうを　やすみます。しゅくだいは　あした　もって　いきます。\nやまだ",
+              "explanation": "「しゅくだいは　あした　もって　いきます」: mai mang bài tập đi.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "きょう"
+                },
+                {
+                  "key": "2",
+                  "text": "あした"
+                },
+                {
+                  "key": "3",
+                  "text": "あさって"
+                },
+                {
+                  "key": "4",
+                  "text": "らいしゅう"
+                }
+              ],
+              "correctAnswer": "2"
+            },
+            {
+              "number": "5",
+              "prompt": "この　ひとは　おきなわで　なにを　しましたか。",
+              "passage": "ことしの　なつやすみ、わたしは　かぞくと　おきなわへ　いきました。うみで　およいで、おいしい　ものを　たくさん　たべました。らいねんも　いきたいです。",
+              "explanation": "「うみで　およいで」: bơi ở biển.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "やまに　のぼりました"
+                },
+                {
+                  "key": "2",
+                  "text": "うみで　およぎました"
+                },
+                {
+                  "key": "3",
+                  "text": "えいがを　みました"
+                },
+                {
+                  "key": "4",
+                  "text": "かいものを　しました"
+                }
+              ],
+              "correctAnswer": "2"
+            },
+            {
+              "number": "6",
+              "prompt": "この　ひとは　らいねん　どう　したいですか。",
+              "passage": "ことしの　なつやすみ、わたしは　かぞくと　おきなわへ　いきました。うみで　およいで、おいしい　ものを　たくさん　たべました。らいねんも　いきたいです。",
+              "explanation": "「らいねんも　いきたいです」: năm sau cũng muốn đi (Okinawa).",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "おきなわへ　また　いきたい"
+                },
+                {
+                  "key": "2",
+                  "text": "ほかの　ところへ　いきたい"
+                },
+                {
+                  "key": "3",
+                  "text": "うちに　いたい"
+                },
+                {
+                  "key": "4",
+                  "text": "うみが　きらいだ"
+                }
+              ],
+              "correctAnswer": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "LISTENING",
+      "durationMinutes": 30,
+      "problems": [
+        {
+          "problemNumber": "1",
+          "questions": [
+            {
+              "number": "1",
+              "prompt": "くすりは　いつ　のみますか。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l01.mp3",
+              "explanation": "Lời thoại:\nすみません、この　くすりは　いつ　のみますか。\nごはんの　あとに　のんで　ください。いちにち　さんかいです。\nUống sau bữa ăn, ngày ba lần.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "ごはんの　まえ"
+                },
+                {
+                  "key": "2",
+                  "text": "ごはんの　あと"
+                },
+                {
+                  "key": "3",
+                  "text": "ねる　まえだけ"
+                },
+                {
+                  "key": "4",
+                  "text": "あさだけ"
+                }
+              ],
+              "correctAnswer": "2"
+            },
+            {
+              "number": "2",
+              "prompt": "ふたりは　なんじに　あいますか。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l02.mp3",
+              "explanation": "Lời thoại:\nあした　なんじに　あいましょうか。\n九時は　どうですか。\n九時は　ちょっと　はやいです。十時に　しましょう。\nはい、わかりました。\n9 giờ hơi sớm nên hẹn 10 giờ.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "９じ"
+                },
+                {
+                  "key": "2",
+                  "text": "９じはん"
+                },
+                {
+                  "key": "3",
+                  "text": "１０じ"
+                },
+                {
+                  "key": "4",
+                  "text": "１１じ"
+                }
+              ],
+              "correctAnswer": "3"
+            },
+            {
+              "number": "3",
+              "prompt": "ふたりは　なにを　たべますか。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l03.mp3",
+              "explanation": "Lời thoại:\nおなかが　すきましたね。\nじゃあ、ひるごはんを　たべに　いきましょう。\nなにが　いいですか。\nラーメンは　どうですか。\nラーメンは　きのう　たべました。\nじゃあ、カレーに　しましょう。\nHôm qua đã ăn ramen nên chọn cà ri.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "ラーメン"
+                },
+                {
+                  "key": "2",
+                  "text": "カレー"
+                },
+                {
+                  "key": "3",
+                  "text": "すし"
+                },
+                {
+                  "key": "4",
+                  "text": "パン"
+                }
+              ],
+              "correctAnswer": "2"
+            },
+            {
+              "number": "4",
+              "prompt": "おとこの　ひとは　いくら　はらいますか。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l04.mp3",
+              "explanation": "Lời thoại:\nこの　ほんは　いくらですか。\n八百円です。\nじゃあ、二さつ　ください。\nぜんぶで　千六百円です。\nHai cuốn, mỗi cuốn 800 yên, tổng 1600 yên.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "８００えん"
+                },
+                {
+                  "key": "2",
+                  "text": "１２００えん"
+                },
+                {
+                  "key": "3",
+                  "text": "１６００えん"
+                },
+                {
+                  "key": "4",
+                  "text": "２４００えん"
+                }
+              ],
+              "correctAnswer": "3"
+            },
+            {
+              "number": "5",
+              "prompt": "えきは　どこに　ありますか。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l05.mp3",
+              "explanation": "Lời thoại:\nすみません、えきは　どこですか。\nあの　しろい　たてものの　となりです。\nありがとうございます。\nGa nằm cạnh tòa nhà màu trắng.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "しろい　たてものの　となり"
+                },
+                {
+                  "key": "2",
+                  "text": "ぎんこうの　まえ"
+                },
+                {
+                  "key": "3",
+                  "text": "こうえんの　うしろ"
+                },
+                {
+                  "key": "4",
+                  "text": "びょういんの　ちかく"
+                }
+              ],
+              "correctAnswer": "1"
+            },
+            {
+              "number": "6",
+              "prompt": "ただしい　へんじを　えらんで　ください。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l06.mp3",
+              "explanation": "Lời thoại:\nおなまえは　なんですか。\nHỏi tên nên trả lời tên.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "たなかです。"
+                },
+                {
+                  "key": "2",
+                  "text": "３さいです。"
+                },
+                {
+                  "key": "3",
+                  "text": "がくせいです。"
+                },
+                {
+                  "key": "4",
+                  "text": "にほんじんです。"
+                }
+              ],
+              "correctAnswer": "1"
+            },
+            {
+              "number": "7",
+              "prompt": "ただしい　へんじを　えらんで　ください。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l07.mp3",
+              "explanation": "Lời thoại:\nしゅくだいは　おわりましたか。\nHỏi đã xong bài tập chưa nên trả lời đã xong.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "はい、おわりました。"
+                },
+                {
+                  "key": "2",
+                  "text": "いいえ、おもしろいです。"
+                },
+                {
+                  "key": "3",
+                  "text": "はい、おいしいです。"
+                },
+                {
+                  "key": "4",
+                  "text": "いいえ、いきました。"
+                }
+              ],
+              "correctAnswer": "1"
+            },
+            {
+              "number": "8",
+              "prompt": "ただしい　へんじを　えらんで　ください。",
+              "audioUrl": "/audio/jlpt/N5-MOCK-1/l08.mp3",
+              "explanation": "Lời thoại:\nはじめまして。どうぞ　よろしく。\nĐáp lại lời chào làm quen.",
+              "options": [
+                {
+                  "key": "1",
+                  "text": "こちらこそ、よろしく　おねがいします。"
+                },
+                {
+                  "key": "2",
+                  "text": "さようなら。"
+                },
+                {
+                  "key": "3",
+                  "text": "いただきます。"
+                },
+                {
+                  "key": "4",
+                  "text": "ごめんなさい。"
+                }
+              ],
+              "correctAnswer": "1"
             }
           ]
         }

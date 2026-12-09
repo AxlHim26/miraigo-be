@@ -74,6 +74,7 @@ public class ExamReviewServiceImpl implements ExamReviewService {
                                 question.getQuestionNumber(),
                                 question.getPrompt(),
                                 question.getPassageText(),
+                                question.getAudioUrl(),
                                 options.getOrDefault(question.getId(), List.of()).stream()
                                         .map(option -> new ExamReviewDetailDTO.Option(option.getOptionKey(), option.getOptionText()))
                                         .toList(),
