@@ -9,6 +9,7 @@ import com.example.japanweb.service.JlptImportService;
 import com.example.japanweb.dto.request.jlpt.JlptCommunityExamImportRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -111,6 +112,7 @@ public class JlptController {
     }
 
     @PostMapping("/community-exams/import")
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<JlptParsedExamImportResultDTO> importCommunityExam(
             @Valid @RequestBody JlptCommunityExamImportRequest request) {
         JlptParsedExamImportResultDTO result = jlptImportService.importCommunityExam(request);
