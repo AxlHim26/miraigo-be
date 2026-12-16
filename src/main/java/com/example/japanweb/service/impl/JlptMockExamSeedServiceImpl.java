@@ -52,6 +52,7 @@ public class JlptMockExamSeedServiceImpl implements JlptMockExamSeedService {
     private final JlptImportService jlptImportService;
     private final JlptExamRepository jlptExamRepository;
     private final JlptSectionRepository jlptSectionRepository;
+    private final JlptFuriganaRefresher furiganaRefresher;
     private final ObjectMapper objectMapper;
     private final ResourcePatternResolver resourcePatternResolver;
 
@@ -121,6 +122,10 @@ public class JlptMockExamSeedServiceImpl implements JlptMockExamSeedService {
         JlptExam exam = ensureExam(definition);
 
         if (!needsImport(exam)) {
+            int furigana = furiganaRefresher.refresh(exam.getId(), request);
+            if (furigana > 0) {
+                log.info("Added furigana to {} question(s) of JLPT mock exam '{}'.", furigana, exam.getCode());
+            }
             JlptParsedExamImportResultDTO added = jlptImportService.addMissingSections(request);
             if (added.getImportedSections() > 0) {
                 log.info("Added {} missing section(s) ({} questions) to JLPT mock exam '{}'.",

@@ -9,6 +9,7 @@ import com.example.japanweb.repository.JlptExamRepository;
 import com.example.japanweb.repository.JlptQuestionRepository;
 import com.example.japanweb.repository.JlptSectionRepository;
 import com.example.japanweb.service.JlptImportService;
+import com.example.japanweb.service.impl.JlptFuriganaRefresher;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +32,7 @@ class JlptListeningReadingTest {
     @Autowired private JlptSectionRepository sectionRepository;
     @Autowired private JlptQuestionRepository questionRepository;
     @Autowired private ObjectMapper objectMapper;
+    @Autowired private JlptFuriganaRefresher furiganaRefresher;
 
     @Test
     void mockExamHasReadingPassagesAndListeningAudio() {
@@ -81,6 +83,36 @@ class JlptListeningReadingTest {
 
         // Running it again changes nothing.
         assertThat(importService.addMissingSections(full).getImportedSections()).isZero();
+    }
+
+    @Test
+    void furiganaIsAddedToQuestionsSeededWithoutIt() throws Exception {
+        var annotated = objectMapper.readValue(new File("mock_tests/N4-MOCK-1.json"), JlptParsedExamImportRequest.class);
+        annotated.setExamCode("N4-FURIGANA-TEST");
+        var plain = objectMapper.readValue(new File("mock_tests/N4-MOCK-1.json"), JlptParsedExamImportRequest.class);
+        plain.setExamCode("N4-FURIGANA-TEST");
+        plain.getSections().forEach(section -> section.getProblems().forEach(problem -> problem.getQuestions().forEach(q -> {
+            q.setPrompt(JlptFuriganaRefresher.strip(q.getPrompt()));
+            q.setPassage(JlptFuriganaRefresher.strip(q.getPassage()));
+            q.getOptions().forEach(o -> o.setText(JlptFuriganaRefresher.strip(o.getText())));
+        })));
+        Long examId = examRepository.save(JlptExam.builder()
+                .code("N4-FURIGANA-TEST").title("Furigana test").level("N4")
+                .examYear(2026).examMonth(1).totalDurationMinutes(125)
+                .published(true).contentStatus(JlptContentStatus.DRAFT).build()).getId();
+        importService.importParsedExam(plain);
+        var sectionIds = sectionRepository.findByExamIdOrderBySectionOrderAsc(examId).stream().map(JlptSection::getId).toList();
+        assertThat(questionRepository.findBySectionIdInOrderByQuestionNumberAsc(sectionIds))
+                .noneSatisfy(q -> assertThat(q.getPrompt() + q.getPassageText()).contains("《"));
+
+        assertThat(furiganaRefresher.refresh(examId, annotated)).isPositive();
+
+        var questions = questionRepository.findBySectionIdInOrderByQuestionNumberAsc(sectionIds);
+        assertThat(questions).anySatisfy(q -> assertThat(q.getPrompt() + q.getPassageText()).contains("《"));
+        // The words themselves are untouched.
+        assertThat(questions).allSatisfy(q -> assertThat(JlptFuriganaRefresher.strip(q.getPrompt())).isEqualTo(q.getPrompt().replaceAll("《[^》]*》", "")));
+        // Running it again changes nothing.
+        assertThat(furiganaRefresher.refresh(examId, annotated)).isZero();
     }
 
     private static JlptSection of(List<JlptSection> sections, JlptSectionType type) {
