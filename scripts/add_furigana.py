@@ -18,7 +18,8 @@ from fugashi import Tagger
 KANJI = r'㐀-鿿々〆'
 HAS_KANJI = re.compile(f'[{KANJI}]')
 RUN = re.compile(f'([{KANJI}]+)')
-OVERRIDES = {'日本': 'にほん'}
+# UniDic picks the wrong reading for these words in the exam texts.
+OVERRIDES = {'日本': 'にほん', '外': 'そと', '私': 'わたし', '千': 'せん'}
 tagger = Tagger()
 
 
@@ -30,6 +31,8 @@ def annotate_token(surface: str, reading: str) -> str:
     """Put the reading over each kanji run of one token; kana in the token must match the reading literally."""
     if surface in OVERRIDES:
         reading = OVERRIDES[surface]
+    elif surface.startswith('言') and reading.startswith('ゆ'):
+        reading = 'い' + reading[1:]  # 言う is read いう, not ゆう
     parts = RUN.split(surface)
     pattern = ''.join('(.+?)' if RUN.fullmatch(p) else re.escape(p) for p in parts if p)
     match = re.fullmatch(pattern, reading)
