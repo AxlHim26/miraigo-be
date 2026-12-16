@@ -19,7 +19,7 @@ KANJI = r'㐀-鿿々〆'
 HAS_KANJI = re.compile(f'[{KANJI}]')
 RUN = re.compile(f'([{KANJI}]+)')
 # UniDic picks the wrong reading for these words in the exam texts.
-OVERRIDES = {'日本': 'にほん', '外': 'そと', '私': 'わたし', '千': 'せん'}
+OVERRIDES = {'日本': 'にほん', '外': 'そと', '私': 'わたし'}
 tagger = Tagger()
 
 
