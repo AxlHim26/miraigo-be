@@ -36,3 +36,7 @@ build/
 .env
 secrets/
 jlpt_roadmap.md
+
+# Python-generated artifacts
+__pycache__/
+*.py[cod]
