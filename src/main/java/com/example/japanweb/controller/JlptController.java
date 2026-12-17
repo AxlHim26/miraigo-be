@@ -6,6 +6,7 @@ import com.example.japanweb.dto.response.jlpt.*;
 import com.example.japanweb.entity.User;
 import com.example.japanweb.service.JlptService;
 import com.example.japanweb.service.JlptImportService;
+import com.example.japanweb.service.ai.JlptAiExamService;
 import com.example.japanweb.dto.request.jlpt.JlptCommunityExamImportRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,9 @@ public class JlptController {
 
     private final JlptService jlptService;
     private final JlptImportService jlptImportService;
+    private final JlptAiExamService jlptAiExamService;
+
+    public record GenerateExamRequest(@jakarta.validation.constraints.NotNull @jakarta.validation.constraints.Pattern(regexp = "N[1-5]") String level) {}
 
     @GetMapping("/exams")
     public ApiResponse<List<JlptExamListItemDTO>> getExams() {
@@ -119,5 +123,20 @@ public class JlptController {
         String message = String.format("Community exam imported: %d sections, %d questions",
                 result.getImportedSections(), result.getImportedQuestions());
         return ApiResponse.success(result, message);
+    }
+
+    /** Starts writing a mock exam with AI; poll the job until it is DONE (examId) or FAILED. */
+    @PostMapping("/community-exams/generate")
+    @PreAuthorize("hasAnyRole('ADMIN','LECTURER')")
+    public ApiResponse<JlptAiExamService.Job> generateCommunityExam(@AuthenticationPrincipal User user,
+            @Valid @RequestBody GenerateExamRequest request) {
+        return ApiResponse.success(jlptAiExamService.start(user.getId(), request.level()));
+    }
+
+    @GetMapping("/community-exams/generate/{jobId}")
+    @PreAuthorize("hasAnyRole('ADMIN','LECTURER')")
+    public ApiResponse<JlptAiExamService.Job> generationStatus(@AuthenticationPrincipal User user,
+            @PathVariable java.util.UUID jobId) {
+        return ApiResponse.success(jlptAiExamService.get(user.getId(), jobId));
     }
 }

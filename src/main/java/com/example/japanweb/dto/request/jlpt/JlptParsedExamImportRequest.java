@@ -54,6 +54,7 @@ public class JlptParsedExamImportRequest {
         private String number;
         private String prompt;
         /** Optional passage shown above the question (reading comprehension). */
+        @com.fasterxml.jackson.annotation.JsonAlias("passageText")
         private String passage;
         /** Optional audio file (listening); relative to the API host or absolute. */
         private String audioUrl;

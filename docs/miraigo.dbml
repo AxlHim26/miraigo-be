@@ -1,0 +1,786 @@
+// MiraiGo — actual PostgreSQL schema, exported 2026-12-17.
+// 40 application tables. flyway_schema_history is intentionally omitted.
+// No user records or credentials are included.
+// Partial index predicates are retained as SQL comments, not unconditional uniqueness.
+Project miraigo {
+  database_type: 'PostgreSQL'
+  Note: 'Backend schema shared by the Expo web/mobile app and admin console.'
+}
+
+Table ai_calls {
+  id uuid [pk, not null]
+  thread_id uuid [not null]
+  duration_seconds integer [not null]
+  turn_count integer [not null]
+  average_score numeric(5,2)
+  best_expression text
+  improvement_tip text
+  created_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (thread_id, created_at [desc]) [name: 'ai_calls_thread_time', note: 'CREATE INDEX ai_calls_thread_time ON public.ai_calls USING btree (thread_id, created_at DESC)']
+  }
+
+  checks {
+    `(((average_score >= (0)::numeric) AND (average_score <= (100)::numeric)))` [name: 'ai_calls_average_score_check']
+    `(((duration_seconds >= 0) AND (duration_seconds <= 86400)))` [name: 'ai_calls_duration_seconds_check']
+    `((turn_count >= 0))` [name: 'ai_calls_turn_count_check']
+  }
+}
+
+Table ai_messages {
+  id uuid [pk, not null]
+  thread_id uuid [not null]
+  role varchar(12) [not null]
+  content text [not null]
+  created_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  Note: 'Private conversation content, owned through ai_threads.user_id.'
+
+  indexes {
+    (thread_id, created_at, id) [name: 'ai_messages_thread_time']
+  }
+
+  checks {
+    `(((length(content) >= 1) AND (length(content) <= 10000)))` [name: 'ai_messages_content_check']
+    `(((role)::text = ANY ((ARRAY['assistant'::character varying, 'user'::character varying])::text[])))` [name: 'ai_messages_role_check']
+  }
+}
+
+Table ai_preferences {
+  user_id bigint [pk, not null]
+  level varchar(2) [not null, default: `'N5'::character varying`]
+  favorite_topics text[] [not null, default: `'{}'::text[]`]
+  furigana boolean [not null, default: `true`]
+  translation boolean [not null, default: `true`]
+  auto_correct boolean [not null, default: `true`]
+
+  checks {
+    `((cardinality(favorite_topics) <= 20))` [name: 'ai_preferences_favorite_topics_check']
+    `(((level)::text ~ '^N[1-5]$'::text))` [name: 'ai_preferences_level_check']
+  }
+}
+
+Table ai_threads {
+  id uuid [pk, not null]
+  user_id bigint [not null]
+  title varchar(200) [not null]
+  level varchar(2) [not null]
+  created_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (user_id, updated_at [desc]) [name: 'ai_threads_owner_updated', note: 'CREATE INDEX ai_threads_owner_updated ON public.ai_threads USING btree (user_id, updated_at DESC)']
+  }
+
+  checks {
+    `(((level)::text ~ '^N[1-5]$'::text))` [name: 'ai_threads_level_check']
+    `((length(TRIM(BOTH FROM title)) > 0))` [name: 'ai_threads_title_check']
+  }
+}
+
+Table course_chapters {
+  id bigint [pk, not null, increment]
+  course_id bigint [not null]
+  title varchar(200) [not null]
+  description text
+  chapter_order integer [not null, default: `0`]
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (course_id, chapter_order) [name: 'idx_course_chapters_course_order']
+    (chapter_order, id) [name: 'idx_course_chapters_order']
+  }
+}
+
+Table course_lessons {
+  id bigint [pk, not null, increment]
+  section_id bigint [not null]
+  title varchar(200) [not null]
+  video_url varchar(500)
+  pdf_url varchar(500)
+  lesson_order integer [not null, default: `0`]
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (lesson_order, id) [name: 'idx_course_lessons_order']
+    (section_id, lesson_order) [name: 'idx_course_lessons_section_order']
+  }
+}
+
+Table course_sections {
+  id bigint [pk, not null, increment]
+  chapter_id bigint [not null]
+  section_type varchar(20) [not null]
+  title varchar(200) [not null]
+  section_order integer [not null, default: `0`]
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (chapter_id, section_order, id) [name: 'idx_course_sections_chapter_order']
+    (chapter_id, section_type, section_order) [name: 'idx_course_sections_chapter_type_order']
+    (section_type, section_order, id) [name: 'idx_course_sections_type_order']
+  }
+
+  checks {
+    `(((section_type)::text = ANY ((ARRAY['VOCABULARY'::character varying, 'GRAMMAR'::character varying, 'KANJI'::character varying, 'READING'::character varying, 'LISTENING'::character varying])::text[])))` [name: 'ck_course_sections_section_type']
+  }
+}
+
+Table courses {
+  id bigint [pk, not null, increment]
+  thumbnail_url varchar(500)
+  name varchar(200) [not null]
+  description text
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (created_at [desc]) [name: 'idx_courses_created_at', note: 'CREATE INDEX idx_courses_created_at ON public.courses USING btree (created_at DESC)']
+  }
+}
+
+Table email_verification_tokens {
+  id bigint [pk, not null, increment]
+  user_id bigint [not null]
+  token_hash varchar(128) [not null]
+  expires_at "timestamp without time zone" [not null]
+  used_at "timestamp without time zone"
+  created_at "timestamp without time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    token_hash [unique, name: 'email_verification_tokens_token_hash_key']
+    expires_at [name: 'idx_email_verification_tokens_expires']
+    user_id [name: 'idx_email_verification_tokens_user']
+  }
+}
+
+Table grammar_books {
+  id bigint [pk, not null, increment]
+  title varchar(200) [not null]
+  level varchar(10) [not null]
+  is_active boolean [default: `true`]
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    level [name: 'idx_grammar_books_level']
+  }
+}
+
+Table grammar_chapters {
+  id bigint [pk, not null, increment]
+  book_id bigint [not null]
+  title varchar(200) [not null]
+  display_order integer [not null, default: `0`]
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  chapter_order integer [not null]
+
+  indexes {
+    book_id [name: 'idx_grammar_chapters_book']
+  }
+}
+
+Table grammar_examples {
+  id bigint [pk, not null, increment]
+  grammar_point_id bigint [not null]
+  japanese text [not null]
+  reading text
+  meaning text
+  display_order integer [not null, default: `0`]
+  audio_url varchar(255)
+  sentence_jp text [not null]
+  sentence_vn text [not null]
+
+  indexes {
+    grammar_point_id [name: 'idx_grammar_examples_point']
+  }
+}
+
+Table grammar_points {
+  id bigint [pk, not null, increment]
+  chapter_id bigint [not null]
+  title varchar(200) [not null]
+  meaning text
+  structure text
+  note text
+  display_order integer [not null, default: `0`]
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    chapter_id [name: 'idx_grammar_points_chapter']
+  }
+}
+
+Table jlpt_answer_keys {
+  id bigint [pk, not null, increment]
+  correct_option_key varchar(2) [not null]
+  score_weight integer [not null]
+  question_id bigint [not null]
+
+  indexes {
+    question_id [unique, name: 'uk_skpjk62705o5t6wxk549ujn3g']
+  }
+}
+
+Table jlpt_attempt_answers {
+  id bigint [pk, not null, increment]
+  answered_at "timestamp(6) without time zone"
+  selected_option_key varchar(2)
+  attempt_id bigint [not null]
+  question_id bigint [not null]
+
+  indexes {
+    (attempt_id, question_id) [unique, name: 'jlpt_attempt_answers_attempt_id_question_id_key']
+  }
+}
+
+Table jlpt_attempts {
+  id bigint [pk, not null, increment]
+  created_at "timestamp(6) without time zone"
+  expires_at "timestamp(6) without time zone"
+  passed boolean
+  started_at "timestamp(6) without time zone" [not null]
+  status varchar(30) [not null]
+  submitted_at "timestamp(6) without time zone"
+  total_scaled_score integer
+  updated_at "timestamp(6) without time zone"
+  exam_id bigint [not null]
+  user_id bigint [not null]
+
+  checks {
+    `(((status)::text = ANY ((ARRAY['IN_PROGRESS'::character varying, 'SUBMITTED'::character varying])::text[])))` [name: 'jlpt_attempts_status_check']
+  }
+}
+
+Table jlpt_exam_assets {
+  id bigint [pk, not null, increment]
+  asset_type varchar(40) [not null]
+  created_at "timestamp(6) without time zone"
+  extracted_text_path varchar(800)
+  quality varchar(40)
+  source_path varchar(800) [not null]
+  exam_id bigint [not null]
+}
+
+Table jlpt_exams {
+  id bigint [pk, not null, increment]
+  code varchar(40) [not null]
+  content_status varchar(20) [not null]
+  created_at "timestamp(6) without time zone"
+  exam_month integer [not null]
+  exam_year integer [not null]
+  level varchar(10) [not null]
+  is_published boolean [not null]
+  title varchar(255) [not null]
+  total_duration_minutes integer [not null]
+  updated_at "timestamp(6) without time zone"
+  review_comment varchar(2000)
+  review_status varchar(20)
+  reviewed_at "timestamp(6) without time zone"
+  reviewed_by varchar(50)
+
+  indexes {
+    code [unique, name: 'uk_smor7tkqb9ldwqtg0r25hy3e0']
+  }
+
+  checks {
+    `(((content_status)::text = ANY ((ARRAY['DRAFT'::character varying, 'COMPLETE'::character varying])::text[])))` [name: 'jlpt_exams_content_status_check']
+    `(((review_status)::text = ANY ((ARRAY['PENDING'::character varying, 'APPROVED'::character varying, 'REJECTED'::character varying])::text[])))` [name: 'jlpt_exams_review_status_check']
+  }
+}
+
+Table jlpt_question_options {
+  id bigint [pk, not null, increment]
+  option_key varchar(2) [not null]
+  option_order integer [not null]
+  option_text text [not null]
+  question_id bigint [not null]
+}
+
+Table jlpt_questions {
+  id bigint [pk, not null, increment]
+  created_at "timestamp(6) without time zone"
+  part_number integer
+  prompt text [not null]
+  question_number integer [not null]
+  section_id bigint [not null]
+  audio_url varchar(800)
+  explanation text
+  passage_text text
+}
+
+Table jlpt_section_attempts {
+  id bigint [pk, not null, increment]
+  created_at "timestamp(6) without time zone"
+  expires_at "timestamp(6) without time zone"
+  started_at "timestamp(6) without time zone" [not null]
+  status varchar(30) [not null]
+  submitted_at "timestamp(6) without time zone"
+  updated_at "timestamp(6) without time zone"
+  attempt_id bigint [not null]
+  section_id bigint [not null]
+
+  checks {
+    `(((status)::text = ANY ((ARRAY['IN_PROGRESS'::character varying, 'SUBMITTED'::character varying])::text[])))` [name: 'jlpt_section_attempts_status_check']
+  }
+}
+
+Table jlpt_sections {
+  id bigint [pk, not null, increment]
+  created_at "timestamp(6) without time zone"
+  duration_minutes integer [not null]
+  section_order integer [not null]
+  section_type varchar(30) [not null]
+  title varchar(255) [not null]
+  exam_id bigint [not null]
+
+  checks {
+    `(((section_type)::text = ANY ((ARRAY['LANGUAGE_KNOWLEDGE'::character varying, 'GRAMMAR_KNOWLEDGE'::character varying, 'READING'::character varying, 'READING_COMPREHENSION'::character varying, 'LISTENING'::character varying])::text[])))` [name: 'jlpt_sections_section_type_check']
+  }
+}
+
+Table learner_bookmarks {
+  user_id bigint [not null]
+  resource_id uuid [not null]
+  created_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (user_id, resource_id) [pk]
+  }
+}
+
+Table learner_preferences {
+  user_id bigint [pk, not null]
+  current_level varchar(2) [not null, default: `'N5'::character varying`]
+  target_level varchar(2) [not null, default: `'N3'::character varying`]
+  daily_minutes smallint [not null, default: `30`]
+  streak_goal smallint [not null, default: `7`]
+  theme varchar(20) [not null, default: `'Theo hệ thống'::character varying`]
+  reminder_enabled boolean [not null, default: `false`]
+  reminder_time "time without time zone" [not null, default: `'20:00:00'::time without time zone`]
+  reminder_days smallint[] [not null, default: `ARRAY[(1)::smallint, (2)::smallint, (3)::smallint, (4)::smallint, (5)::smallint, (6)::smallint, (7)::smallint]`]
+  time_zone varchar(64) [not null, default: `'Asia/Ho_Chi_Minh'::character varying`]
+  updated_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  Note: 'Reminder time is local time in time_zone. Settings do not register an OS notification schedule.'
+
+  checks {
+    `(((current_level)::text ~ '^N[1-5]$'::text))` [name: 'learner_preferences_current_level_check']
+    `(((daily_minutes >= 5) AND (daily_minutes <= 180)))` [name: 'learner_preferences_daily_minutes_check']
+    `((((cardinality(reminder_days) >= 1) AND (cardinality(reminder_days) <= 7)) AND (reminder_days <@ ARRAY[(1)::smallint, (2)::smallint, (3)::smallint, (4)::smallint, (5)::smallint, (6)::smallint, (7)::smallint])))` [name: 'learner_preferences_reminder_days_check']
+    `(((streak_goal >= 1) AND (streak_goal <= 365)))` [name: 'learner_preferences_streak_goal_check']
+    `(((target_level)::text ~ '^N[1-5]$'::text))` [name: 'learner_preferences_target_level_check']
+    `(((theme)::text = ANY ((ARRAY['Theo hệ thống'::character varying, 'Sáng'::character varying, 'Tối'::character varying])::text[])))` [name: 'learner_preferences_theme_check']
+  }
+}
+
+Table learner_profiles {
+  user_id bigint [pk, not null]
+  full_name varchar(100) [not null, default: `''::character varying`]
+  display_name varchar(60) [not null, default: `''::character varying`]
+  birth_date date
+  gender varchar(24) [not null, default: `'Không công khai'::character varying`]
+  updated_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  checks {
+    `(((gender)::text = ANY ((ARRAY['Không công khai'::character varying, 'Nam'::character varying, 'Nữ'::character varying, 'Khác'::character varying])::text[])))` [name: 'learner_profiles_gender_check']
+  }
+}
+
+Table learner_resource_progress {
+  user_id bigint [not null]
+  resource_id uuid [not null]
+  status varchar(12) [not null, default: `'STARTED'::character varying`]
+  position_seconds numeric(12,3) [not null, default: `0`]
+  duration_seconds numeric(12,3)
+  next_review_at "timestamp with time zone"
+  completed_at "timestamp with time zone"
+  updated_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (user_id, resource_id) [pk]
+    // CREATE INDEX learner_progress_due ON public.learner_resource_progress USING btree (user_id, next_review_at) WHERE (next_review_at IS NOT NULL);
+  }
+
+  checks {
+    `(((duration_seconds IS NULL) OR (position_seconds <= duration_seconds)))` [name: 'learner_resource_progress_check']
+    `(((((status)::text = 'STARTED'::text) AND (completed_at IS NULL)) OR (((status)::text <> 'STARTED'::text) AND (completed_at IS NOT NULL))))` [name: 'learner_resource_progress_check1']
+    `((duration_seconds > (0)::numeric))` [name: 'learner_resource_progress_duration_seconds_check']
+    `((position_seconds >= (0)::numeric))` [name: 'learner_resource_progress_position_seconds_check']
+    `(((status)::text = ANY ((ARRAY['STARTED'::character varying, 'COMPLETED'::character varying, 'MASTERED'::character varying])::text[])))` [name: 'learner_resource_progress_status_check']
+  }
+}
+
+Table learning_playlist_items {
+  playlist_id uuid [not null]
+  resource_id uuid [not null]
+  position integer [not null]
+
+  indexes {
+    (playlist_id, resource_id) [pk]
+    (playlist_id, position) [unique, name: 'learning_playlist_items_playlist_id_position_key']
+  }
+
+  checks {
+    `(("position" >= 0))` [name: 'learning_playlist_items_position_check']
+  }
+}
+
+Table learning_playlists {
+  id uuid [pk, not null]
+  user_id bigint [not null]
+  name varchar(100) [not null]
+  created_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    user_id [name: 'learning_playlists_owner']
+  }
+
+  checks {
+    `((length(TRIM(BOTH FROM name)) > 0))` [name: 'learning_playlists_name_check']
+  }
+}
+
+Table learning_resources {
+  id uuid [pk, not null]
+  owner_id bigint
+  source varchar(16) [not null]
+  resource_key varchar(200) [not null]
+  skill varchar(16) [not null]
+  title varchar(255) [not null]
+  level varchar(2)
+  course_lesson_id bigint
+  content jsonb [not null, default: `'{}'::jsonb`]
+  created_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  Note: 'Shared packaged/course content or private AI/YouTube content. Partial unique indexes are preserved as SQL comments.'
+
+  indexes {
+    course_lesson_id [unique, name: 'learning_resources_course_lesson_id_key']
+    // CREATE UNIQUE INDEX learning_resources_owned_key ON public.learning_resources USING btree (owner_id, source, resource_key) WHERE (owner_id IS NOT NULL);
+    // CREATE UNIQUE INDEX learning_resources_shared_key ON public.learning_resources USING btree (source, resource_key) WHERE (owner_id IS NULL);
+    (skill, level) [name: 'learning_resources_skill_level']
+  }
+
+  checks {
+    `((((source)::text = 'COURSE'::text) = (course_lesson_id IS NOT NULL)))` [name: 'learning_resources_check']
+    `((((source)::text <> 'AI'::text) OR (owner_id IS NOT NULL)))` [name: 'learning_resources_check1']
+    `((jsonb_typeof(content) = 'object'::text))` [name: 'learning_resources_content_check']
+    `(((level)::text ~ '^N[1-5]$'::text))` [name: 'learning_resources_level_check']
+    `((length(TRIM(BOTH FROM resource_key)) > 0))` [name: 'learning_resources_resource_key_check']
+    `(((skill)::text = ANY ((ARRAY['COURSE'::character varying, 'VOCABULARY'::character varying, 'GRAMMAR'::character varying, 'KANJI'::character varying, 'READING'::character varying, 'LISTENING'::character varying, 'SPEAKING'::character varying])::text[])))` [name: 'learning_resources_skill_check']
+    `(((source)::text = ANY ((ARRAY['COURSE'::character varying, 'PACKAGED'::character varying, 'AI'::character varying, 'YOUTUBE'::character varying])::text[])))` [name: 'learning_resources_source_check']
+  }
+}
+
+Table practice_answers {
+  attempt_id uuid [not null]
+  question_key varchar(100) [not null]
+  answer_text text [not null]
+  is_correct boolean [not null]
+
+  indexes {
+    (attempt_id, question_key) [pk]
+  }
+}
+
+Table practice_attempts {
+  id uuid [pk, not null]
+  user_id bigint [not null]
+  resource_id uuid [not null]
+  mode varchar(16) [not null]
+  started_at "timestamp with time zone" [not null]
+  submitted_at "timestamp with time zone" [not null]
+  feedback jsonb [not null, default: `'{}'::jsonb`]
+
+  Note: 'Self-practice history. Question totals and correct counts are derived from practice_answers.'
+
+  indexes {
+    (user_id, submitted_at [desc]) [name: 'practice_attempts_user_time', note: 'CREATE INDEX practice_attempts_user_time ON public.practice_attempts USING btree (user_id, submitted_at DESC)']
+  }
+
+  checks {
+    `((submitted_at >= started_at))` [name: 'practice_attempts_check']
+    `((jsonb_typeof(feedback) = 'object'::text))` [name: 'practice_attempts_feedback_check']
+    `(((mode)::text = ANY ((ARRAY['QUIZ'::character varying, 'DICTATION'::character varying, 'FLASHCARD'::character varying, 'SHADOWING'::character varying, 'PRONUNCIATION'::character varying, 'READING'::character varying])::text[])))` [name: 'practice_attempts_mode_check']
+  }
+}
+
+Table study_sessions {
+  id uuid [pk, not null]
+  user_id bigint [not null]
+  resource_id uuid
+  skill varchar(16) [not null]
+  started_at "timestamp with time zone" [not null]
+  ended_at "timestamp with time zone" [not null]
+  active_seconds integer [not null]
+
+  indexes {
+    (user_id, started_at [desc]) [name: 'study_sessions_user_time', note: 'CREATE INDEX study_sessions_user_time ON public.study_sessions USING btree (user_id, started_at DESC)']
+  }
+
+  checks {
+    `(((active_seconds >= 0) AND (active_seconds <= 86400)))` [name: 'study_sessions_active_seconds_check']
+    `(((ended_at >= started_at) AND ((active_seconds)::numeric <= (EXTRACT(epoch FROM (ended_at - started_at)) + (1)::numeric))))` [name: 'study_sessions_check']
+    `(((skill)::text = ANY ((ARRAY['COURSE'::character varying, 'VOCABULARY'::character varying, 'GRAMMAR'::character varying, 'KANJI'::character varying, 'READING'::character varying, 'LISTENING'::character varying, 'SPEAKING'::character varying, 'AI'::character varying])::text[])))` [name: 'study_sessions_skill_check']
+  }
+}
+
+Table user_learning_progress {
+  id bigint [pk, not null, increment]
+  user_id bigint [not null]
+  vocab_id bigint [not null]
+  next_review_at "timestamp without time zone" [not null, default: `CURRENT_TIMESTAMP`]
+  interval_days integer [not null, default: `0`]
+  ease_factor numeric(4,2) [not null, default: `2.50`]
+  repetitions integer [not null, default: `0`]
+  last_reviewed_at "timestamp without time zone"
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  Note: 'SRS for legacy vocab_entries. Set-word marks use the composite vocabulary_set_words key.'
+
+  indexes {
+    (user_id, vocab_id) [unique, name: 'uk53gm5bxu69stonsq9cxk48lni']
+    (user_id, vocab_id) [unique, name: 'user_learning_progress_user_id_vocab_id_key']
+    (user_id, next_review_at) [name: 'idx_ulp_next_review']
+    user_id [name: 'idx_ulp_user']
+    user_id [name: 'idx_ulp_user_id']
+    (user_id, next_review_at) [name: 'idx_ulp_user_next_review']
+    (user_id, next_review_at) [name: 'idx_user_learning_progress_next_review']
+    user_id [name: 'idx_user_learning_progress_user']
+  }
+}
+
+Table users {
+  id bigint [pk, not null, increment]
+  username varchar(50) [not null]
+  email varchar(100) [not null]
+  password_hash varchar(255) [not null]
+  role varchar(20) [not null, default: `'USER'::character varying`]
+  avatar_url varchar(500)
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  email_verified boolean [not null, default: `true`]
+  email_verified_at "timestamp without time zone"
+
+  Note: 'Authentication identity and avatar. Application roles: USER, ADMIN, LECTURER.'
+
+  indexes {
+    email [unique, name: 'users_email_key']
+    username [unique, name: 'users_username_key']
+    email [name: 'idx_users_email']
+    username [name: 'idx_users_username']
+  }
+}
+
+Table vocab_courses {
+  id bigint [pk, not null, increment]
+  title varchar(200) [not null]
+  level varchar(10) [not null]
+  type varchar(20) [not null, default: `'SYSTEM'::character varying`]
+  creator_id bigint
+  total_words integer [default: `0`]
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  updated_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    creator_id [name: 'idx_vocab_courses_creator']
+    level [name: 'idx_vocab_courses_level']
+    type [name: 'idx_vocab_courses_type']
+  }
+}
+
+Table vocab_entries {
+  id bigint [pk, not null, increment]
+  course_id bigint [not null]
+  term varchar(100) [not null]
+  reading varchar(200) [not null]
+  meaning text [not null]
+  example text
+  level varchar(10)
+  created_at "timestamp without time zone" [default: `CURRENT_TIMESTAMP`]
+  random_key "double precision" [not null, default: `random()`]
+
+  indexes {
+    (course_id, random_key) [name: 'idx_vocab_entries_course_random_key']
+    (course_id, term) [name: 'idx_vocab_entries_course_term']
+    level [name: 'idx_vocab_entries_level']
+  }
+}
+
+Table vocabulary_set_words {
+  word_id varchar(128) [not null]
+  example varchar(2000)
+  example_meaning varchar(2000)
+  japanese varchar(200) [not null]
+  meaning varchar(1000) [not null]
+  reading varchar(200) [not null]
+  set_id varchar(255) [not null]
+
+  indexes {
+    (set_id, word_id) [pk]
+    set_id [name: 'ix_vocabulary_words_set']
+  }
+}
+
+Table vocabulary_sets {
+  id varchar(128) [pk, not null]
+  community boolean [not null]
+  description varchar(2000)
+  level varchar(2)
+  title varchar(200) [not null]
+  updated_at "timestamp(6) with time zone" [not null]
+  version bigint
+  owner_id bigint
+
+  indexes {
+    (community, updated_at) [name: 'ix_vocabulary_sets_community']
+    owner_id [name: 'ix_vocabulary_sets_owner']
+  }
+}
+
+Table vocabulary_word_marks {
+  user_id bigint [not null]
+  set_id varchar(128) [not null]
+  word_id varchar(128) [not null]
+  known boolean [not null, default: `false`]
+  updated_at "timestamp with time zone" [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (user_id, set_id, word_id) [pk]
+  }
+}
+
+Table xp_events {
+  id bigint [pk, not null, increment]
+  amount integer [not null]
+  awarded_on date [not null]
+  created_at "timestamp(6) without time zone" [not null]
+  ref_key varchar(100) [not null]
+  source varchar(30) [not null]
+  user_id bigint [not null]
+
+  Note: 'Authoritative XP ledger. Weekly ranks and daily totals are derived.'
+
+  indexes {
+    (user_id, ref_key) [unique, name: 'ukkvd8we4xw2gf6n3qdspjh0o2l']
+    (user_id, awarded_on, source) [name: 'idx_xp_user_day']
+  }
+}
+
+Ref ai_calls_thread_id_fkey: ai_calls.thread_id > ai_threads.id [delete: cascade, update: no action]
+Ref ai_messages_thread_id_fkey: ai_messages.thread_id > ai_threads.id [delete: cascade, update: no action]
+Ref ai_preferences_user_id_fkey: users.id - ai_preferences.user_id [delete: cascade, update: no action]
+Ref ai_threads_user_id_fkey: ai_threads.user_id > users.id [delete: cascade, update: no action]
+Ref course_chapters_course_id_fkey: course_chapters.course_id > courses.id [delete: cascade, update: no action]
+Ref course_lessons_section_id_fkey: course_lessons.section_id > course_sections.id [delete: cascade, update: no action]
+Ref course_sections_chapter_id_fkey: course_sections.chapter_id > course_chapters.id [delete: cascade, update: no action]
+Ref email_verification_tokens_user_id_fkey: email_verification_tokens.user_id > users.id [delete: cascade, update: no action]
+Ref grammar_chapters_book_id_fkey: grammar_chapters.book_id > grammar_books.id [delete: cascade, update: no action]
+Ref grammar_examples_grammar_point_id_fkey: grammar_examples.grammar_point_id > grammar_points.id [delete: cascade, update: no action]
+Ref grammar_points_chapter_id_fkey: grammar_points.chapter_id > grammar_chapters.id [delete: cascade, update: no action]
+Ref fkt543prswut3t0yy3aie2op8nw: jlpt_questions.id - jlpt_answer_keys.question_id [delete: no action, update: no action]
+Ref fk3xdldpyx0mal6g6d2hdkqev9u: jlpt_attempt_answers.question_id > jlpt_questions.id [delete: no action, update: no action]
+Ref fkor2k4wd2ussm0q9w34tc2g5ms: jlpt_attempt_answers.attempt_id > jlpt_attempts.id [delete: no action, update: no action]
+Ref fk1yalw2og2blqkhgau04evy39: jlpt_attempts.user_id > users.id [delete: no action, update: no action]
+Ref fkl3hy8jmuymd7pvolpqeac2vbs: jlpt_attempts.exam_id > jlpt_exams.id [delete: no action, update: no action]
+Ref fkm0yoqafyl3pe7norwevswidsa: jlpt_exam_assets.exam_id > jlpt_exams.id [delete: no action, update: no action]
+Ref fkhcmwci01iqnbqc2eyf5vcy7nw: jlpt_question_options.question_id > jlpt_questions.id [delete: no action, update: no action]
+Ref fkldy46k1kxyhnjr7vgmka56pcq: jlpt_questions.section_id > jlpt_sections.id [delete: no action, update: no action]
+Ref fkp0xymmg0otwyhywln2bmd03qi: jlpt_section_attempts.section_id > jlpt_sections.id [delete: no action, update: no action]
+Ref fkrsjjxxcdvq4t6f5e992udvth6: jlpt_section_attempts.attempt_id > jlpt_attempts.id [delete: no action, update: no action]
+Ref fkgegwvsltt7jgvobbb5b5hshbd: jlpt_sections.exam_id > jlpt_exams.id [delete: no action, update: no action]
+Ref learner_bookmarks_resource_id_fkey: learner_bookmarks.resource_id > learning_resources.id [delete: cascade, update: no action]
+Ref learner_bookmarks_user_id_fkey: learner_bookmarks.user_id > users.id [delete: cascade, update: no action]
+Ref learner_preferences_user_id_fkey: users.id - learner_preferences.user_id [delete: cascade, update: no action]
+Ref learner_profiles_user_id_fkey: users.id - learner_profiles.user_id [delete: cascade, update: no action]
+Ref learner_resource_progress_resource_id_fkey: learner_resource_progress.resource_id > learning_resources.id [delete: cascade, update: no action]
+Ref learner_resource_progress_user_id_fkey: learner_resource_progress.user_id > users.id [delete: cascade, update: no action]
+Ref learning_playlist_items_playlist_id_fkey: learning_playlist_items.playlist_id > learning_playlists.id [delete: cascade, update: no action]
+Ref learning_playlist_items_resource_id_fkey: learning_playlist_items.resource_id > learning_resources.id [delete: cascade, update: no action]
+Ref learning_playlists_user_id_fkey: learning_playlists.user_id > users.id [delete: cascade, update: no action]
+Ref learning_resources_course_lesson_id_fkey: course_lessons.id - learning_resources.course_lesson_id [delete: cascade, update: no action]
+Ref learning_resources_owner_id_fkey: learning_resources.owner_id > users.id [delete: cascade, update: no action]
+Ref practice_answers_attempt_id_fkey: practice_answers.attempt_id > practice_attempts.id [delete: cascade, update: no action]
+Ref practice_attempts_resource_id_fkey: practice_attempts.resource_id > learning_resources.id [delete: cascade, update: no action]
+Ref practice_attempts_user_id_fkey: practice_attempts.user_id > users.id [delete: cascade, update: no action]
+Ref study_sessions_resource_id_fkey: study_sessions.resource_id > learning_resources.id [delete: set null, update: no action]
+Ref study_sessions_user_id_fkey: study_sessions.user_id > users.id [delete: cascade, update: no action]
+Ref user_learning_progress_user_id_fkey: user_learning_progress.user_id > users.id [delete: cascade, update: no action]
+Ref user_learning_progress_vocab_id_fkey: user_learning_progress.vocab_id > vocab_entries.id [delete: cascade, update: no action]
+Ref vocab_courses_creator_id_fkey: vocab_courses.creator_id > users.id [delete: set null, update: no action]
+Ref vocab_entries_course_id_fkey: vocab_entries.course_id > vocab_courses.id [delete: cascade, update: no action]
+Ref fkd07ilnunyba5i2u25l339t3cy: vocabulary_set_words.set_id > vocabulary_sets.id [delete: no action, update: no action]
+Ref fkfpexolw3rxo9hpaoe8r20shi3: vocabulary_sets.owner_id > users.id [delete: no action, update: no action]
+Ref vocabulary_word_marks_set_id_word_id_fkey: vocabulary_word_marks.(set_id, word_id) > vocabulary_set_words.(set_id, word_id) [delete: cascade, update: no action]
+Ref vocabulary_word_marks_user_id_fkey: vocabulary_word_marks.user_id > users.id [delete: cascade, update: no action]
+Ref xp_events_user_fk: xp_events.user_id > users.id [delete: cascade, update: no action]
+
+TableGroup identity {
+  users
+  email_verification_tokens
+  learner_profiles
+  learner_preferences
+}
+
+TableGroup courses {
+  courses
+  course_chapters
+  course_sections
+  course_lessons
+}
+
+TableGroup vocabulary {
+  vocab_courses
+  vocab_entries
+  user_learning_progress
+  vocabulary_sets
+  vocabulary_set_words
+  vocabulary_word_marks
+}
+
+TableGroup grammar {
+  grammar_books
+  grammar_chapters
+  grammar_points
+  grammar_examples
+}
+
+TableGroup jlpt {
+  jlpt_exams
+  jlpt_exam_assets
+  jlpt_sections
+  jlpt_questions
+  jlpt_question_options
+  jlpt_answer_keys
+  jlpt_attempts
+  jlpt_section_attempts
+  jlpt_attempt_answers
+}
+
+TableGroup workspace {
+  learning_resources
+  learner_resource_progress
+  learner_bookmarks
+  study_sessions
+  practice_attempts
+  practice_answers
+  learning_playlists
+  learning_playlist_items
+}
+
+TableGroup ai {
+  ai_preferences
+  ai_threads
+  ai_messages
+  ai_calls
+}
+
+TableGroup experience {
+  xp_events
+}
