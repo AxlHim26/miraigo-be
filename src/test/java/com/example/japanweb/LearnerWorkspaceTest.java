@@ -20,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties={"app.jlpt.mock-seed.enabled=false","spring.jpa.show-sql=false","logging.level.org.hibernate.SQL=WARN"})
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(TestcontainersConfiguration.class)
 class LearnerWorkspaceTest {
     @Autowired LearnerWorkspaceService service;
     @Autowired UserRepository users;
