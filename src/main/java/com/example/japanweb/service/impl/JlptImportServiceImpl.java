@@ -239,10 +239,14 @@ public class JlptImportServiceImpl implements JlptImportService {
 
             // Flatten all problems into questions for this section
             List<ParsedQuestion> allQuestions = new ArrayList<>();
+            // 問題 (mondai) number of each question, so the apps can group questions by part
+            Map<ParsedQuestion, Integer> parts = new IdentityHashMap<>();
             if (sd.problems() != null) {
                 for (ParsedProblem problem : sd.problems()) {
                     if (problem.getQuestions() != null) {
                         allQuestions.addAll(problem.getQuestions());
+                        Integer part = problem.getProblemNumber() == null ? null : parseQuestionNumber(problem.getProblemNumber());
+                        if (part != null && part > 0) problem.getQuestions().forEach(question -> parts.put(question, part));
                     }
                 }
             }
@@ -277,6 +281,7 @@ public class JlptImportServiceImpl implements JlptImportService {
                         JlptQuestion.builder()
                                 .section(section)
                                 .questionNumber(questionNumber)
+                                .partNumber(parts.get(pq))
                                 .prompt(pq.getPrompt().trim())
                                 .passageText(blankToNull(pq.getPassage()))
                                 .audioUrl(blankToNull(pq.getAudioUrl()))
