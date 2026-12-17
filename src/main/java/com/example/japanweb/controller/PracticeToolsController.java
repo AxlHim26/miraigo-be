@@ -2,6 +2,7 @@ package com.example.japanweb.controller;
 
 import com.example.japanweb.dto.common.ApiResponse;
 import com.example.japanweb.service.StudyProviderClient;
+import com.example.japanweb.service.ai.PracticeAiService;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.validation.Valid;
@@ -20,10 +21,12 @@ import java.util.List;
 @RequestMapping("/api/v1/practice")
 public class PracticeToolsController {
     private final StudyProviderClient client;
+    private final PracticeAiService ai;
     private final URI engine;
 
-    public PracticeToolsController(StudyProviderClient client, @Value("${PRACTICE_ENGINE_URL:}") String baseUrl) {
+    public PracticeToolsController(StudyProviderClient client, PracticeAiService ai, @Value("${PRACTICE_ENGINE_URL:}") String baseUrl) {
         this.client = client;
+        this.ai = ai;
         engine = baseUrl.isBlank() ? null : URI.create(baseUrl.strip());
         if (engine != null && (engine.getHost() == null || engine.getUserInfo() != null
                 || !List.of("http", "https").contains(engine.getScheme()))) {
@@ -56,31 +59,37 @@ public class PracticeToolsController {
 
     @PostMapping("/reading/generate")
     public ApiResponse<JsonNode> generate(@Valid @RequestBody ReadingInput input) {
-        return ApiResponse.success(client.json(endpoint("/api/practice/reading/generate"), input));
+        return ApiResponse.success(ai.available() ? ai.reading(input) : client.json(endpoint("/api/practice/reading/generate"), input));
     }
 
     @PostMapping("/grammar/generate")
     public ApiResponse<JsonNode> generateGrammar(@Valid @RequestBody GrammarInput input) {
-        return ApiResponse.success(client.json(endpoint("/api/practice/grammar/generate"), input));
+        return ApiResponse.success(ai.available() ? ai.grammar(input) : client.json(endpoint("/api/practice/grammar/generate"), input));
     }
 
     @PostMapping("/reading/annotate")
     public ApiResponse<JsonNode> annotate(@Valid @RequestBody AnnotateInput input) {
-        return ApiResponse.success(client.json(endpoint("/api/practice/reading/annotate"), input));
+        return ApiResponse.success(ai.available() ? ai.annotate(input) : client.json(endpoint("/api/practice/reading/annotate"), input));
     }
 
     @PostMapping("/reading/word")
     public ApiResponse<JsonNode> word(@Valid @RequestBody WordInput input) {
-        return ApiResponse.success(client.json(endpoint("/api/practice/reading/word"), input));
+        return ApiResponse.success(ai.available() ? ai.word(input) : client.json(endpoint("/api/practice/reading/word"), input));
     }
 
     @PostMapping("/chat/correct")
     public ApiResponse<JsonNode> correctChat(@Valid @RequestBody CorrectionInput input) {
-        return ApiResponse.success(client.json(endpoint("/api/practice/chat/correct"), input));
+        return ApiResponse.success(ai.available() ? ai.correct(input) : client.json(endpoint("/api/practice/chat/correct"), input));
     }
 
     @PostMapping("/chat")
     public ResponseEntity<StreamingResponseBody> chat(@Valid @RequestBody ChatInput input) {
+        if (ai.available()) {
+            var reply = ai.chat(input);
+            return ResponseEntity.ok().contentType(MediaType.TEXT_EVENT_STREAM)
+                .header("Cache-Control", "no-cache, no-transform")
+                .header("X-Accel-Buffering", "no").body(output -> ai.pipe(reply, output));
+        }
         var source = client.open(endpoint("/api/practice/realtime"),
             new ChatInput(input.message(), input.settings(), input.history() == null ? List.of() : input.history()),
             MediaType.TEXT_EVENT_STREAM_VALUE);
