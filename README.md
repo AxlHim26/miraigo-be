@@ -95,3 +95,9 @@ trusted origin hosting the existing Next.js practice API. Run that service
 with its Groq credentials. If FE runs on the same machine as Docker Desktop
 or Colima, use `http://host.docker.internal:3000` where that hostname resolves.
 The Voice AI service is configured separately in the mobile app.
+
+## Local backend
+
+Use the canonical Compose file at compose.yaml. Run docker-compose up -d --build or docker compose up -d --build according to the Compose installation on the machine.
+
+Learner workspace tables and APIs are described in [the database audit](docs/LEARNER_DATABASE_AUDIT.md). The startup upgrade installs the additive V34 schema and removes the empty legacy video table through V35. Course videos use course_lessons.video_url. The obsolete independent N4 seeder has been removed. Packaged mock exams use the existing configurable N1–N5 seeder.
