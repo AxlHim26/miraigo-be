@@ -31,15 +31,13 @@ public class AuthController {
     private final RefreshTokenCookieService refreshTokenCookieService;
 
     @PostMapping("/register")
-    public ResponseEntity<ApiResponse<EmailVerificationStatusResponse>> register(
-            @Valid @RequestBody RegisterRequest request
-    ) {
-        EmailVerificationStatusResponse verificationStatus = service.register(request);
-        ApiResponse<EmailVerificationStatusResponse> response = ApiResponse.created(
-                verificationStatus,
-                "Registration successful. Please check your email to verify your account"
+    public ResponseEntity<ApiResponse<AuthResponse>> register(@Valid @RequestBody RegisterRequest request) {
+        AuthenticationService.IssuedTokens issuedTokens = service.register(request);
+        ApiResponse<AuthResponse> response = ApiResponse.created(
+                AuthResponse.builder().token(issuedTokens.accessToken()).build(),
+                "Registration successful"
         );
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return withRefreshCookie(response, issuedTokens.refreshToken(), HttpStatus.CREATED);
     }
 
     @PostMapping("/authenticate")
