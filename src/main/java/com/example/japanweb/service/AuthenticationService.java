@@ -46,8 +46,9 @@ public class AuthenticationService {
     private final EmailVerificationNotificationService emailVerificationNotificationService;
     private final SecureRandom secureRandom = new SecureRandom();
 
+    /** Creates the account and signs it in right away: sign-up no longer waits for an email confirmation. */
     @Transactional
-    public EmailVerificationStatusResponse register(RegisterRequest request) {
+    public IssuedTokens register(RegisterRequest request) {
         String normalizedEmail = normalizeEmail(request.getEmail());
 
         if (repository.existsByUsername(request.getUsername())) {
@@ -62,10 +63,11 @@ public class AuthenticationService {
                 .email(normalizedEmail)
                 .passwordHash(passwordEncoder.encode(request.getPassword()))
                 .role(User.Role.USER)
-                .emailVerified(false)
+                .emailVerified(true)
+                .emailVerifiedAt(LocalDateTime.now())
                 .build();
         repository.save(user);
-        return issueAndSendVerificationToken(user);
+        return issueTokens(user);
     }
 
     public IssuedTokens authenticate(AuthRequest request) {
@@ -78,12 +80,7 @@ public class AuthenticationService {
                         request.getPassword()
                 )
         );
-        if (!user.isEmailVerified()) {
-            throw new ApiException(
-                    ErrorCode.AUTH_EMAIL_NOT_VERIFIED,
-                    "Please verify your email before signing in"
-            );
-        }
+        // Accounts made while confirmation was required may still be unverified; let them in as well.
         return issueTokens(user);
     }
 
