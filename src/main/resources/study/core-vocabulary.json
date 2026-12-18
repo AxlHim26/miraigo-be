@@ -1,0 +1,1986 @@
+[
+  {
+    "id": "vocab-n5-core",
+    "level": "N5",
+    "words": [
+      {
+        "japanese": "私",
+        "reading": "わたし",
+        "meaning": "tôi"
+      },
+      {
+        "japanese": "学校",
+        "reading": "がっこう",
+        "meaning": "trường học"
+      },
+      {
+        "japanese": "先生",
+        "reading": "せんせい",
+        "meaning": "giáo viên"
+      },
+      {
+        "japanese": "時間",
+        "reading": "じかん",
+        "meaning": "thời gian"
+      },
+      {
+        "japanese": "友達",
+        "reading": "ともだち",
+        "meaning": "bạn bè"
+      },
+      {
+        "japanese": "学生",
+        "reading": "がくせい",
+        "meaning": "học sinh, sinh viên",
+        "example": "私は大学の学生です。",
+        "exampleMeaning": "Tôi là sinh viên đại học."
+      },
+      {
+        "japanese": "大学",
+        "reading": "だいがく",
+        "meaning": "đại học",
+        "example": "来年、大学に入ります。",
+        "exampleMeaning": "Năm sau tôi sẽ vào đại học."
+      },
+      {
+        "japanese": "会社",
+        "reading": "かいしゃ",
+        "meaning": "công ty",
+        "example": "会社は駅の近くにあります。",
+        "exampleMeaning": "Công ty ở gần nhà ga."
+      },
+      {
+        "japanese": "仕事",
+        "reading": "しごと",
+        "meaning": "công việc",
+        "example": "今日の仕事は六時に終わります。",
+        "exampleMeaning": "Công việc hôm nay kết thúc lúc sáu giờ."
+      },
+      {
+        "japanese": "家族",
+        "reading": "かぞく",
+        "meaning": "gia đình",
+        "example": "家族と一緒に住んでいます。",
+        "exampleMeaning": "Tôi đang sống cùng gia đình."
+      },
+      {
+        "japanese": "父",
+        "reading": "ちち",
+        "meaning": "bố của mình"
+      },
+      {
+        "japanese": "母",
+        "reading": "はは",
+        "meaning": "mẹ của mình"
+      },
+      {
+        "japanese": "兄",
+        "reading": "あに",
+        "meaning": "anh trai của mình"
+      },
+      {
+        "japanese": "姉",
+        "reading": "あね",
+        "meaning": "chị gái của mình"
+      },
+      {
+        "japanese": "弟",
+        "reading": "おとうと",
+        "meaning": "em trai"
+      },
+      {
+        "japanese": "妹",
+        "reading": "いもうと",
+        "meaning": "em gái"
+      },
+      {
+        "japanese": "子供",
+        "reading": "こども",
+        "meaning": "trẻ em, con"
+      },
+      {
+        "japanese": "人",
+        "reading": "ひと",
+        "meaning": "người"
+      },
+      {
+        "japanese": "名前",
+        "reading": "なまえ",
+        "meaning": "tên",
+        "example": "ここに名前を書いてください。",
+        "exampleMeaning": "Hãy viết tên vào đây."
+      },
+      {
+        "japanese": "国",
+        "reading": "くに",
+        "meaning": "đất nước"
+      },
+      {
+        "japanese": "日本",
+        "reading": "にほん",
+        "meaning": "Nhật Bản"
+      },
+      {
+        "japanese": "日本語",
+        "reading": "にほんご",
+        "meaning": "tiếng Nhật",
+        "example": "毎日、日本語を勉強します。",
+        "exampleMeaning": "Mỗi ngày tôi học tiếng Nhật."
+      },
+      {
+        "japanese": "英語",
+        "reading": "えいご",
+        "meaning": "tiếng Anh"
+      },
+      {
+        "japanese": "本",
+        "reading": "ほん",
+        "meaning": "sách",
+        "example": "図書館で本を読みます。",
+        "exampleMeaning": "Tôi đọc sách ở thư viện."
+      },
+      {
+        "japanese": "新聞",
+        "reading": "しんぶん",
+        "meaning": "báo"
+      },
+      {
+        "japanese": "雑誌",
+        "reading": "ざっし",
+        "meaning": "tạp chí"
+      },
+      {
+        "japanese": "辞書",
+        "reading": "じしょ",
+        "meaning": "từ điển"
+      },
+      {
+        "japanese": "手紙",
+        "reading": "てがみ",
+        "meaning": "thư"
+      },
+      {
+        "japanese": "写真",
+        "reading": "しゃしん",
+        "meaning": "ảnh"
+      },
+      {
+        "japanese": "電話",
+        "reading": "でんわ",
+        "meaning": "điện thoại"
+      },
+      {
+        "japanese": "机",
+        "reading": "つくえ",
+        "meaning": "bàn"
+      },
+      {
+        "japanese": "椅子",
+        "reading": "いす",
+        "meaning": "ghế"
+      },
+      {
+        "japanese": "部屋",
+        "reading": "へや",
+        "meaning": "phòng",
+        "example": "この部屋は明るいです。",
+        "exampleMeaning": "Căn phòng này sáng sủa."
+      },
+      {
+        "japanese": "家",
+        "reading": "いえ",
+        "meaning": "nhà"
+      },
+      {
+        "japanese": "窓",
+        "reading": "まど",
+        "meaning": "cửa sổ"
+      },
+      {
+        "japanese": "入口",
+        "reading": "いりぐち",
+        "meaning": "lối vào"
+      },
+      {
+        "japanese": "出口",
+        "reading": "でぐち",
+        "meaning": "lối ra"
+      },
+      {
+        "japanese": "駅",
+        "reading": "えき",
+        "meaning": "nhà ga",
+        "example": "駅まで歩いて行きます。",
+        "exampleMeaning": "Tôi đi bộ đến nhà ga."
+      },
+      {
+        "japanese": "電車",
+        "reading": "でんしゃ",
+        "meaning": "tàu điện"
+      },
+      {
+        "japanese": "車",
+        "reading": "くるま",
+        "meaning": "ô tô, xe"
+      },
+      {
+        "japanese": "自転車",
+        "reading": "じてんしゃ",
+        "meaning": "xe đạp"
+      },
+      {
+        "japanese": "飛行機",
+        "reading": "ひこうき",
+        "meaning": "máy bay"
+      },
+      {
+        "japanese": "病院",
+        "reading": "びょういん",
+        "meaning": "bệnh viện"
+      },
+      {
+        "japanese": "銀行",
+        "reading": "ぎんこう",
+        "meaning": "ngân hàng"
+      },
+      {
+        "japanese": "郵便局",
+        "reading": "ゆうびんきょく",
+        "meaning": "bưu điện"
+      },
+      {
+        "japanese": "公園",
+        "reading": "こうえん",
+        "meaning": "công viên"
+      },
+      {
+        "japanese": "店",
+        "reading": "みせ",
+        "meaning": "cửa hàng"
+      },
+      {
+        "japanese": "食堂",
+        "reading": "しょくどう",
+        "meaning": "nhà ăn"
+      },
+      {
+        "japanese": "水",
+        "reading": "みず",
+        "meaning": "nước",
+        "example": "水を一杯飲みます。",
+        "exampleMeaning": "Tôi uống một cốc nước."
+      },
+      {
+        "japanese": "お茶",
+        "reading": "おちゃ",
+        "meaning": "trà"
+      },
+      {
+        "japanese": "牛乳",
+        "reading": "ぎゅうにゅう",
+        "meaning": "sữa bò"
+      },
+      {
+        "japanese": "御飯",
+        "reading": "ごはん",
+        "meaning": "cơm, bữa ăn"
+      },
+      {
+        "japanese": "朝御飯",
+        "reading": "あさごはん",
+        "meaning": "bữa sáng"
+      },
+      {
+        "japanese": "昼御飯",
+        "reading": "ひるごはん",
+        "meaning": "bữa trưa"
+      },
+      {
+        "japanese": "晩御飯",
+        "reading": "ばんごはん",
+        "meaning": "bữa tối"
+      },
+      {
+        "japanese": "パン",
+        "reading": "ぱん",
+        "meaning": "bánh mì"
+      },
+      {
+        "japanese": "卵",
+        "reading": "たまご",
+        "meaning": "trứng"
+      },
+      {
+        "japanese": "肉",
+        "reading": "にく",
+        "meaning": "thịt"
+      },
+      {
+        "japanese": "魚",
+        "reading": "さかな",
+        "meaning": "cá"
+      },
+      {
+        "japanese": "野菜",
+        "reading": "やさい",
+        "meaning": "rau"
+      },
+      {
+        "japanese": "果物",
+        "reading": "くだもの",
+        "meaning": "trái cây"
+      },
+      {
+        "japanese": "お金",
+        "reading": "おかね",
+        "meaning": "tiền"
+      },
+      {
+        "japanese": "靴",
+        "reading": "くつ",
+        "meaning": "giày"
+      },
+      {
+        "japanese": "服",
+        "reading": "ふく",
+        "meaning": "quần áo"
+      },
+      {
+        "japanese": "傘",
+        "reading": "かさ",
+        "meaning": "ô, dù"
+      },
+      {
+        "japanese": "鞄",
+        "reading": "かばん",
+        "meaning": "túi, cặp"
+      },
+      {
+        "japanese": "時計",
+        "reading": "とけい",
+        "meaning": "đồng hồ"
+      },
+      {
+        "japanese": "天気",
+        "reading": "てんき",
+        "meaning": "thời tiết"
+      },
+      {
+        "japanese": "雨",
+        "reading": "あめ",
+        "meaning": "mưa"
+      },
+      {
+        "japanese": "雪",
+        "reading": "ゆき",
+        "meaning": "tuyết"
+      },
+      {
+        "japanese": "山",
+        "reading": "やま",
+        "meaning": "núi"
+      },
+      {
+        "japanese": "川",
+        "reading": "かわ",
+        "meaning": "sông"
+      },
+      {
+        "japanese": "海",
+        "reading": "うみ",
+        "meaning": "biển"
+      },
+      {
+        "japanese": "花",
+        "reading": "はな",
+        "meaning": "hoa"
+      },
+      {
+        "japanese": "木",
+        "reading": "き",
+        "meaning": "cây"
+      },
+      {
+        "japanese": "犬",
+        "reading": "いぬ",
+        "meaning": "chó"
+      },
+      {
+        "japanese": "猫",
+        "reading": "ねこ",
+        "meaning": "mèo"
+      },
+      {
+        "japanese": "朝",
+        "reading": "あさ",
+        "meaning": "buổi sáng"
+      },
+      {
+        "japanese": "昼",
+        "reading": "ひる",
+        "meaning": "buổi trưa"
+      },
+      {
+        "japanese": "夜",
+        "reading": "よる",
+        "meaning": "buổi tối, ban đêm"
+      },
+      {
+        "japanese": "今日",
+        "reading": "きょう",
+        "meaning": "hôm nay"
+      },
+      {
+        "japanese": "昨日",
+        "reading": "きのう",
+        "meaning": "hôm qua"
+      },
+      {
+        "japanese": "明日",
+        "reading": "あした",
+        "meaning": "ngày mai"
+      },
+      {
+        "japanese": "毎日",
+        "reading": "まいにち",
+        "meaning": "mỗi ngày"
+      },
+      {
+        "japanese": "今週",
+        "reading": "こんしゅう",
+        "meaning": "tuần này"
+      },
+      {
+        "japanese": "来週",
+        "reading": "らいしゅう",
+        "meaning": "tuần sau"
+      },
+      {
+        "japanese": "今年",
+        "reading": "ことし",
+        "meaning": "năm nay"
+      },
+      {
+        "japanese": "来年",
+        "reading": "らいねん",
+        "meaning": "năm sau"
+      },
+      {
+        "japanese": "誕生日",
+        "reading": "たんじょうび",
+        "meaning": "sinh nhật"
+      },
+      {
+        "japanese": "食べる",
+        "reading": "たべる",
+        "meaning": "ăn",
+        "example": "毎朝、パンを食べます。",
+        "exampleMeaning": "Mỗi sáng tôi ăn bánh mì."
+      },
+      {
+        "japanese": "飲む",
+        "reading": "のむ",
+        "meaning": "uống",
+        "example": "昼にお茶を飲みます。",
+        "exampleMeaning": "Buổi trưa tôi uống trà."
+      },
+      {
+        "japanese": "見る",
+        "reading": "みる",
+        "meaning": "xem, nhìn",
+        "example": "夜、映画を見ます。",
+        "exampleMeaning": "Buổi tối tôi xem phim."
+      },
+      {
+        "japanese": "聞く",
+        "reading": "きく",
+        "meaning": "nghe, hỏi"
+      },
+      {
+        "japanese": "話す",
+        "reading": "はなす",
+        "meaning": "nói, trò chuyện"
+      },
+      {
+        "japanese": "読む",
+        "reading": "よむ",
+        "meaning": "đọc"
+      },
+      {
+        "japanese": "書く",
+        "reading": "かく",
+        "meaning": "viết"
+      },
+      {
+        "japanese": "行く",
+        "reading": "いく",
+        "meaning": "đi"
+      },
+      {
+        "japanese": "来る",
+        "reading": "くる",
+        "meaning": "đến"
+      },
+      {
+        "japanese": "帰る",
+        "reading": "かえる",
+        "meaning": "về"
+      },
+      {
+        "japanese": "買う",
+        "reading": "かう",
+        "meaning": "mua",
+        "example": "新しい靴を買いました。",
+        "exampleMeaning": "Tôi đã mua một đôi giày mới."
+      },
+      {
+        "japanese": "売る",
+        "reading": "うる",
+        "meaning": "bán"
+      },
+      {
+        "japanese": "待つ",
+        "reading": "まつ",
+        "meaning": "đợi"
+      },
+      {
+        "japanese": "会う",
+        "reading": "あう",
+        "meaning": "gặp"
+      },
+      {
+        "japanese": "起きる",
+        "reading": "おきる",
+        "meaning": "thức dậy"
+      },
+      {
+        "japanese": "寝る",
+        "reading": "ねる",
+        "meaning": "ngủ"
+      },
+      {
+        "japanese": "働く",
+        "reading": "はたらく",
+        "meaning": "làm việc"
+      },
+      {
+        "japanese": "休む",
+        "reading": "やすむ",
+        "meaning": "nghỉ"
+      },
+      {
+        "japanese": "勉強する",
+        "reading": "べんきょうする",
+        "meaning": "học",
+        "example": "友達と日本語を勉強します。",
+        "exampleMeaning": "Tôi học tiếng Nhật cùng bạn."
+      },
+      {
+        "japanese": "教える",
+        "reading": "おしえる",
+        "meaning": "dạy, chỉ bảo"
+      },
+      {
+        "japanese": "習う",
+        "reading": "ならう",
+        "meaning": "học từ người khác"
+      },
+      {
+        "japanese": "分かる",
+        "reading": "わかる",
+        "meaning": "hiểu"
+      },
+      {
+        "japanese": "大きい",
+        "reading": "おおきい",
+        "meaning": "to, lớn"
+      },
+      {
+        "japanese": "小さい",
+        "reading": "ちいさい",
+        "meaning": "nhỏ"
+      },
+      {
+        "japanese": "新しい",
+        "reading": "あたらしい",
+        "meaning": "mới"
+      },
+      {
+        "japanese": "古い",
+        "reading": "ふるい",
+        "meaning": "cũ"
+      },
+      {
+        "japanese": "高い",
+        "reading": "たかい",
+        "meaning": "cao; đắt"
+      },
+      {
+        "japanese": "安い",
+        "reading": "やすい",
+        "meaning": "rẻ"
+      },
+      {
+        "japanese": "暑い",
+        "reading": "あつい",
+        "meaning": "nóng do thời tiết"
+      },
+      {
+        "japanese": "寒い",
+        "reading": "さむい",
+        "meaning": "lạnh do thời tiết"
+      },
+      {
+        "japanese": "楽しい",
+        "reading": "たのしい",
+        "meaning": "vui"
+      },
+      {
+        "japanese": "忙しい",
+        "reading": "いそがしい",
+        "meaning": "bận rộn",
+        "example": "今週はとても忙しいです。",
+        "exampleMeaning": "Tuần này tôi rất bận."
+      },
+      {
+        "japanese": "難しい",
+        "reading": "むずかしい",
+        "meaning": "khó"
+      },
+      {
+        "japanese": "易しい",
+        "reading": "やさしい",
+        "meaning": "dễ"
+      },
+      {
+        "japanese": "好き",
+        "reading": "すき",
+        "meaning": "thích"
+      },
+      {
+        "japanese": "嫌い",
+        "reading": "きらい",
+        "meaning": "ghét, không thích"
+      },
+      {
+        "japanese": "静か",
+        "reading": "しずか",
+        "meaning": "yên tĩnh",
+        "example": "この町は静かです。",
+        "exampleMeaning": "Thị trấn này yên tĩnh."
+      },
+      {
+        "japanese": "便利",
+        "reading": "べんり",
+        "meaning": "tiện lợi"
+      },
+      {
+        "japanese": "元気",
+        "reading": "げんき",
+        "meaning": "khỏe mạnh, tràn đầy sức sống"
+      }
+    ]
+  },
+  {
+    "id": "vocab-n4-core",
+    "level": "N4",
+    "words": [
+      {
+        "japanese": "生活",
+        "reading": "せいかつ",
+        "meaning": "cuộc sống, sinh hoạt"
+      },
+      {
+        "japanese": "習慣",
+        "reading": "しゅうかん",
+        "meaning": "thói quen"
+      },
+      {
+        "japanese": "経験",
+        "reading": "けいけん",
+        "meaning": "kinh nghiệm, trải nghiệm"
+      },
+      {
+        "japanese": "予定",
+        "reading": "よてい",
+        "meaning": "dự định, lịch trình",
+        "example": "明日の予定を教えてください。",
+        "exampleMeaning": "Hãy cho tôi biết lịch trình ngày mai."
+      },
+      {
+        "japanese": "約束",
+        "reading": "やくそく",
+        "meaning": "lời hứa, cuộc hẹn",
+        "example": "友達との約束を忘れました。",
+        "exampleMeaning": "Tôi đã quên cuộc hẹn với bạn."
+      },
+      {
+        "japanese": "準備",
+        "reading": "じゅんび",
+        "meaning": "sự chuẩn bị",
+        "example": "旅行の準備をしています。",
+        "exampleMeaning": "Tôi đang chuẩn bị cho chuyến du lịch."
+      },
+      {
+        "japanese": "説明",
+        "reading": "せつめい",
+        "meaning": "sự giải thích"
+      },
+      {
+        "japanese": "意見",
+        "reading": "いけん",
+        "meaning": "ý kiến"
+      },
+      {
+        "japanese": "理由",
+        "reading": "りゆう",
+        "meaning": "lý do"
+      },
+      {
+        "japanese": "住所",
+        "reading": "じゅうしょ",
+        "meaning": "địa chỉ"
+      },
+      {
+        "japanese": "連絡",
+        "reading": "れんらく",
+        "meaning": "việc liên lạc",
+        "example": "着いたら、連絡してください。",
+        "exampleMeaning": "Khi đến nơi hãy liên lạc nhé."
+      },
+      {
+        "japanese": "相談",
+        "reading": "そうだん",
+        "meaning": "việc trao đổi, xin tư vấn"
+      },
+      {
+        "japanese": "会議",
+        "reading": "かいぎ",
+        "meaning": "cuộc họp"
+      },
+      {
+        "japanese": "出張",
+        "reading": "しゅっちょう",
+        "meaning": "chuyến công tác"
+      },
+      {
+        "japanese": "受付",
+        "reading": "うけつけ",
+        "meaning": "quầy tiếp nhận"
+      },
+      {
+        "japanese": "工場",
+        "reading": "こうじょう",
+        "meaning": "nhà máy"
+      },
+      {
+        "japanese": "空港",
+        "reading": "くうこう",
+        "meaning": "sân bay"
+      },
+      {
+        "japanese": "交通",
+        "reading": "こうつう",
+        "meaning": "giao thông"
+      },
+      {
+        "japanese": "事故",
+        "reading": "じこ",
+        "meaning": "tai nạn"
+      },
+      {
+        "japanese": "運転",
+        "reading": "うんてん",
+        "meaning": "việc lái xe"
+      },
+      {
+        "japanese": "旅行",
+        "reading": "りょこう",
+        "meaning": "du lịch"
+      },
+      {
+        "japanese": "予約",
+        "reading": "よやく",
+        "meaning": "việc đặt trước",
+        "example": "ホテルを予約しました。",
+        "exampleMeaning": "Tôi đã đặt phòng khách sạn."
+      },
+      {
+        "japanese": "旅館",
+        "reading": "りょかん",
+        "meaning": "nhà trọ kiểu Nhật"
+      },
+      {
+        "japanese": "景色",
+        "reading": "けしき",
+        "meaning": "phong cảnh"
+      },
+      {
+        "japanese": "運動",
+        "reading": "うんどう",
+        "meaning": "vận động, thể dục"
+      },
+      {
+        "japanese": "健康",
+        "reading": "けんこう",
+        "meaning": "sức khỏe",
+        "example": "健康のために毎日歩きます。",
+        "exampleMeaning": "Tôi đi bộ mỗi ngày để giữ sức khỏe."
+      },
+      {
+        "japanese": "病気",
+        "reading": "びょうき",
+        "meaning": "bệnh"
+      },
+      {
+        "japanese": "熱",
+        "reading": "ねつ",
+        "meaning": "nhiệt; cơn sốt"
+      },
+      {
+        "japanese": "薬",
+        "reading": "くすり",
+        "meaning": "thuốc"
+      },
+      {
+        "japanese": "気分",
+        "reading": "きぶん",
+        "meaning": "tâm trạng, cảm giác trong người"
+      },
+      {
+        "japanese": "趣味",
+        "reading": "しゅみ",
+        "meaning": "sở thích",
+        "example": "私の趣味は写真を撮ることです。",
+        "exampleMeaning": "Sở thích của tôi là chụp ảnh."
+      },
+      {
+        "japanese": "興味",
+        "reading": "きょうみ",
+        "meaning": "sự hứng thú"
+      },
+      {
+        "japanese": "文化",
+        "reading": "ぶんか",
+        "meaning": "văn hóa"
+      },
+      {
+        "japanese": "将来",
+        "reading": "しょうらい",
+        "meaning": "tương lai"
+      },
+      {
+        "japanese": "夢",
+        "reading": "ゆめ",
+        "meaning": "giấc mơ, ước mơ"
+      },
+      {
+        "japanese": "必要",
+        "reading": "ひつよう",
+        "meaning": "cần thiết"
+      },
+      {
+        "japanese": "大切",
+        "reading": "たいせつ",
+        "meaning": "quan trọng, đáng quý"
+      },
+      {
+        "japanese": "安全",
+        "reading": "あんぜん",
+        "meaning": "an toàn"
+      },
+      {
+        "japanese": "危険",
+        "reading": "きけん",
+        "meaning": "nguy hiểm"
+      },
+      {
+        "japanese": "丁寧",
+        "reading": "ていねい",
+        "meaning": "lịch sự, cẩn thận"
+      },
+      {
+        "japanese": "複雑",
+        "reading": "ふくざつ",
+        "meaning": "phức tạp"
+      },
+      {
+        "japanese": "簡単",
+        "reading": "かんたん",
+        "meaning": "đơn giản"
+      },
+      {
+        "japanese": "特別",
+        "reading": "とくべつ",
+        "meaning": "đặc biệt"
+      },
+      {
+        "japanese": "残念",
+        "reading": "ざんねん",
+        "meaning": "đáng tiếc"
+      },
+      {
+        "japanese": "心配",
+        "reading": "しんぱい",
+        "meaning": "sự lo lắng"
+      },
+      {
+        "japanese": "失敗",
+        "reading": "しっぱい",
+        "meaning": "sự thất bại, sai sót"
+      },
+      {
+        "japanese": "成功",
+        "reading": "せいこう",
+        "meaning": "sự thành công"
+      },
+      {
+        "japanese": "調べる",
+        "reading": "しらべる",
+        "meaning": "tra cứu, kiểm tra",
+        "example": "分からない言葉を辞書で調べます。",
+        "exampleMeaning": "Tôi tra từ chưa biết trong từ điển."
+      },
+      {
+        "japanese": "比べる",
+        "reading": "くらべる",
+        "meaning": "so sánh"
+      },
+      {
+        "japanese": "選ぶ",
+        "reading": "えらぶ",
+        "meaning": "lựa chọn"
+      },
+      {
+        "japanese": "決める",
+        "reading": "きめる",
+        "meaning": "quyết định"
+      },
+      {
+        "japanese": "直す",
+        "reading": "なおす",
+        "meaning": "sửa chữa"
+      },
+      {
+        "japanese": "変える",
+        "reading": "かえる",
+        "meaning": "thay đổi một thứ gì đó"
+      },
+      {
+        "japanese": "手伝う",
+        "reading": "てつだう",
+        "meaning": "giúp đỡ công việc"
+      },
+      {
+        "japanese": "間に合う",
+        "reading": "まにあう",
+        "meaning": "kịp giờ"
+      },
+      {
+        "japanese": "間違える",
+        "reading": "まちがえる",
+        "meaning": "nhầm, làm sai"
+      },
+      {
+        "japanese": "忘れる",
+        "reading": "わすれる",
+        "meaning": "quên"
+      },
+      {
+        "japanese": "覚える",
+        "reading": "おぼえる",
+        "meaning": "ghi nhớ"
+      },
+      {
+        "japanese": "集める",
+        "reading": "あつめる",
+        "meaning": "thu thập"
+      },
+      {
+        "japanese": "続ける",
+        "reading": "つづける",
+        "meaning": "tiếp tục"
+      }
+    ]
+  },
+  {
+    "id": "vocab-n3-core",
+    "level": "N3",
+    "words": [
+      {
+        "japanese": "関係",
+        "reading": "かんけい",
+        "meaning": "mối quan hệ, sự liên quan"
+      },
+      {
+        "japanese": "責任",
+        "reading": "せきにん",
+        "meaning": "trách nhiệm",
+        "example": "自分の仕事に責任を持ちます。",
+        "exampleMeaning": "Tôi chịu trách nhiệm với công việc của mình."
+      },
+      {
+        "japanese": "目的",
+        "reading": "もくてき",
+        "meaning": "mục đích"
+      },
+      {
+        "japanese": "目標",
+        "reading": "もくひょう",
+        "meaning": "mục tiêu",
+        "example": "今月の目標を決めました。",
+        "exampleMeaning": "Tôi đã đặt mục tiêu cho tháng này."
+      },
+      {
+        "japanese": "結果",
+        "reading": "けっか",
+        "meaning": "kết quả",
+        "example": "試験の結果を確認しました。",
+        "exampleMeaning": "Tôi đã kiểm tra kết quả thi."
+      },
+      {
+        "japanese": "原因",
+        "reading": "げんいん",
+        "meaning": "nguyên nhân",
+        "example": "問題の原因を調べています。",
+        "exampleMeaning": "Tôi đang tìm nguyên nhân của vấn đề."
+      },
+      {
+        "japanese": "影響",
+        "reading": "えいきょう",
+        "meaning": "ảnh hưởng"
+      },
+      {
+        "japanese": "効果",
+        "reading": "こうか",
+        "meaning": "hiệu quả, tác dụng"
+      },
+      {
+        "japanese": "方法",
+        "reading": "ほうほう",
+        "meaning": "phương pháp"
+      },
+      {
+        "japanese": "条件",
+        "reading": "じょうけん",
+        "meaning": "điều kiện"
+      },
+      {
+        "japanese": "情報",
+        "reading": "じょうほう",
+        "meaning": "thông tin"
+      },
+      {
+        "japanese": "知識",
+        "reading": "ちしき",
+        "meaning": "kiến thức"
+      },
+      {
+        "japanese": "能力",
+        "reading": "のうりょく",
+        "meaning": "năng lực"
+      },
+      {
+        "japanese": "実力",
+        "reading": "じつりょく",
+        "meaning": "thực lực"
+      },
+      {
+        "japanese": "努力",
+        "reading": "どりょく",
+        "meaning": "sự nỗ lực"
+      },
+      {
+        "japanese": "協力",
+        "reading": "きょうりょく",
+        "meaning": "sự hợp tác",
+        "example": "みんなで協力して作業します。",
+        "exampleMeaning": "Mọi người hợp tác để làm việc."
+      },
+      {
+        "japanese": "活動",
+        "reading": "かつどう",
+        "meaning": "hoạt động"
+      },
+      {
+        "japanese": "参加",
+        "reading": "さんか",
+        "meaning": "sự tham gia"
+      },
+      {
+        "japanese": "行動",
+        "reading": "こうどう",
+        "meaning": "hành động"
+      },
+      {
+        "japanese": "態度",
+        "reading": "たいど",
+        "meaning": "thái độ"
+      },
+      {
+        "japanese": "性格",
+        "reading": "せいかく",
+        "meaning": "tính cách"
+      },
+      {
+        "japanese": "感情",
+        "reading": "かんじょう",
+        "meaning": "cảm xúc"
+      },
+      {
+        "japanese": "感動",
+        "reading": "かんどう",
+        "meaning": "sự xúc động"
+      },
+      {
+        "japanese": "感謝",
+        "reading": "かんしゃ",
+        "meaning": "lòng biết ơn",
+        "example": "手伝ってくれた友達に感謝しています。",
+        "exampleMeaning": "Tôi biết ơn người bạn đã giúp đỡ mình."
+      },
+      {
+        "japanese": "尊敬",
+        "reading": "そんけい",
+        "meaning": "sự kính trọng"
+      },
+      {
+        "japanese": "信頼",
+        "reading": "しんらい",
+        "meaning": "sự tin cậy"
+      },
+      {
+        "japanese": "約束",
+        "reading": "やくそく",
+        "meaning": "lời hứa, cuộc hẹn",
+        "example": "友達との約束を忘れました。",
+        "exampleMeaning": "Tôi đã quên cuộc hẹn với bạn."
+      },
+      {
+        "japanese": "希望",
+        "reading": "きぼう",
+        "meaning": "hy vọng, nguyện vọng"
+      },
+      {
+        "japanese": "不安",
+        "reading": "ふあん",
+        "meaning": "sự bất an"
+      },
+      {
+        "japanese": "不満",
+        "reading": "ふまん",
+        "meaning": "sự bất mãn"
+      },
+      {
+        "japanese": "不便",
+        "reading": "ふべん",
+        "meaning": "bất tiện"
+      },
+      {
+        "japanese": "満足",
+        "reading": "まんぞく",
+        "meaning": "sự hài lòng"
+      },
+      {
+        "japanese": "賛成",
+        "reading": "さんせい",
+        "meaning": "sự tán thành"
+      },
+      {
+        "japanese": "反対",
+        "reading": "はんたい",
+        "meaning": "sự phản đối; phía đối diện"
+      },
+      {
+        "japanese": "確認",
+        "reading": "かくにん",
+        "meaning": "sự xác nhận, kiểm tra lại",
+        "example": "送る前に内容を確認してください。",
+        "exampleMeaning": "Hãy kiểm tra nội dung trước khi gửi."
+      },
+      {
+        "japanese": "変更",
+        "reading": "へんこう",
+        "meaning": "sự thay đổi"
+      },
+      {
+        "japanese": "改善",
+        "reading": "かいぜん",
+        "meaning": "sự cải thiện"
+      },
+      {
+        "japanese": "発展",
+        "reading": "はってん",
+        "meaning": "sự phát triển"
+      },
+      {
+        "japanese": "成長",
+        "reading": "せいちょう",
+        "meaning": "sự trưởng thành, tăng trưởng"
+      },
+      {
+        "japanese": "競争",
+        "reading": "きょうそう",
+        "meaning": "sự cạnh tranh"
+      },
+      {
+        "japanese": "比較",
+        "reading": "ひかく",
+        "meaning": "sự so sánh"
+      },
+      {
+        "japanese": "判断",
+        "reading": "はんだん",
+        "meaning": "sự phán đoán"
+      },
+      {
+        "japanese": "提案",
+        "reading": "ていあん",
+        "meaning": "đề xuất",
+        "example": "会議で新しい方法を提案しました。",
+        "exampleMeaning": "Tôi đã đề xuất phương pháp mới trong cuộc họp."
+      },
+      {
+        "japanese": "要求",
+        "reading": "ようきゅう",
+        "meaning": "yêu cầu, đòi hỏi"
+      },
+      {
+        "japanese": "提供",
+        "reading": "ていきょう",
+        "meaning": "sự cung cấp"
+      },
+      {
+        "japanese": "利用",
+        "reading": "りよう",
+        "meaning": "sự sử dụng"
+      },
+      {
+        "japanese": "管理",
+        "reading": "かんり",
+        "meaning": "sự quản lý"
+      },
+      {
+        "japanese": "解決",
+        "reading": "かいけつ",
+        "meaning": "sự giải quyết"
+      },
+      {
+        "japanese": "表現",
+        "reading": "ひょうげん",
+        "meaning": "cách biểu đạt"
+      },
+      {
+        "japanese": "説明",
+        "reading": "せつめい",
+        "meaning": "sự giải thích"
+      },
+      {
+        "japanese": "伝える",
+        "reading": "つたえる",
+        "meaning": "truyền đạt",
+        "example": "大切な情報を正確に伝えます。",
+        "exampleMeaning": "Tôi truyền đạt chính xác thông tin quan trọng."
+      },
+      {
+        "japanese": "認める",
+        "reading": "みとめる",
+        "meaning": "thừa nhận, công nhận"
+      },
+      {
+        "japanese": "断る",
+        "reading": "ことわる",
+        "meaning": "từ chối"
+      },
+      {
+        "japanese": "引き受ける",
+        "reading": "ひきうける",
+        "meaning": "nhận đảm nhiệm"
+      },
+      {
+        "japanese": "支える",
+        "reading": "ささえる",
+        "meaning": "chống đỡ, hỗ trợ"
+      },
+      {
+        "japanese": "守る",
+        "reading": "まもる",
+        "meaning": "bảo vệ, tuân thủ"
+      },
+      {
+        "japanese": "受け取る",
+        "reading": "うけとる",
+        "meaning": "nhận lấy"
+      },
+      {
+        "japanese": "気づく",
+        "reading": "きづく",
+        "meaning": "nhận ra"
+      },
+      {
+        "japanese": "落ち着く",
+        "reading": "おちつく",
+        "meaning": "bình tĩnh, ổn định",
+        "example": "深呼吸すると、少し落ち着きました。",
+        "exampleMeaning": "Sau khi hít thở sâu, tôi đã bình tĩnh hơn một chút."
+      },
+      {
+        "japanese": "振り返る",
+        "reading": "ふりかえる",
+        "meaning": "ngoảnh lại, nhìn lại"
+      }
+    ]
+  },
+  {
+    "id": "vocab-n2-core",
+    "level": "N2",
+    "words": [
+      {
+        "japanese": "方針",
+        "reading": "ほうしん",
+        "meaning": "phương châm, chính sách",
+        "example": "来年度の方針について話し合いました。",
+        "exampleMeaning": "Chúng tôi đã thảo luận về phương hướng cho năm tới."
+      },
+      {
+        "japanese": "制度",
+        "reading": "せいど",
+        "meaning": "chế độ, hệ thống quy định"
+      },
+      {
+        "japanese": "組織",
+        "reading": "そしき",
+        "meaning": "tổ chức"
+      },
+      {
+        "japanese": "体制",
+        "reading": "たいせい",
+        "meaning": "cơ cấu, thể chế"
+      },
+      {
+        "japanese": "業務",
+        "reading": "ぎょうむ",
+        "meaning": "nghiệp vụ, công việc chuyên môn"
+      },
+      {
+        "japanese": "業績",
+        "reading": "ぎょうせき",
+        "meaning": "thành tích hoạt động"
+      },
+      {
+        "japanese": "収益",
+        "reading": "しゅうえき",
+        "meaning": "doanh thu, khoản thu lợi"
+      },
+      {
+        "japanese": "利益",
+        "reading": "りえき",
+        "meaning": "lợi ích, lợi nhuận"
+      },
+      {
+        "japanese": "損失",
+        "reading": "そんしつ",
+        "meaning": "tổn thất"
+      },
+      {
+        "japanese": "費用",
+        "reading": "ひよう",
+        "meaning": "chi phí"
+      },
+      {
+        "japanese": "予算",
+        "reading": "よさん",
+        "meaning": "ngân sách",
+        "example": "予算に合わせて計画を見直します。",
+        "exampleMeaning": "Chúng tôi xem xét lại kế hoạch cho phù hợp ngân sách."
+      },
+      {
+        "japanese": "資金",
+        "reading": "しきん",
+        "meaning": "nguồn vốn"
+      },
+      {
+        "japanese": "投資",
+        "reading": "とうし",
+        "meaning": "sự đầu tư"
+      },
+      {
+        "japanese": "経費",
+        "reading": "けいひ",
+        "meaning": "kinh phí, chi phí hoạt động"
+      },
+      {
+        "japanese": "契約",
+        "reading": "けいやく",
+        "meaning": "hợp đồng",
+        "example": "契約の内容をよく確認してください。",
+        "exampleMeaning": "Hãy kiểm tra kỹ nội dung hợp đồng."
+      },
+      {
+        "japanese": "取引",
+        "reading": "とりひき",
+        "meaning": "giao dịch"
+      },
+      {
+        "japanese": "交渉",
+        "reading": "こうしょう",
+        "meaning": "đàm phán"
+      },
+      {
+        "japanese": "承認",
+        "reading": "しょうにん",
+        "meaning": "sự phê duyệt, chấp thuận"
+      },
+      {
+        "japanese": "評価",
+        "reading": "ひょうか",
+        "meaning": "sự đánh giá"
+      },
+      {
+        "japanese": "分析",
+        "reading": "ぶんせき",
+        "meaning": "sự phân tích",
+        "example": "調査の結果を分析しました。",
+        "exampleMeaning": "Chúng tôi đã phân tích kết quả khảo sát."
+      },
+      {
+        "japanese": "検討",
+        "reading": "けんとう",
+        "meaning": "sự xem xét, cân nhắc"
+      },
+      {
+        "japanese": "検証",
+        "reading": "けんしょう",
+        "meaning": "sự kiểm chứng"
+      },
+      {
+        "japanese": "予測",
+        "reading": "よそく",
+        "meaning": "sự dự đoán"
+      },
+      {
+        "japanese": "対策",
+        "reading": "たいさく",
+        "meaning": "biện pháp đối phó",
+        "example": "事故を防ぐための対策が必要です。",
+        "exampleMeaning": "Cần có biện pháp để ngăn ngừa tai nạn."
+      },
+      {
+        "japanese": "対応",
+        "reading": "たいおう",
+        "meaning": "sự ứng phó, xử lý"
+      },
+      {
+        "japanese": "対立",
+        "reading": "たいりつ",
+        "meaning": "sự đối lập, xung đột"
+      },
+      {
+        "japanese": "協調",
+        "reading": "きょうちょう",
+        "meaning": "sự phối hợp hài hòa"
+      },
+      {
+        "japanese": "妥協",
+        "reading": "だきょう",
+        "meaning": "sự thỏa hiệp"
+      },
+      {
+        "japanese": "矛盾",
+        "reading": "むじゅん",
+        "meaning": "sự mâu thuẫn"
+      },
+      {
+        "japanese": "誤解",
+        "reading": "ごかい",
+        "meaning": "sự hiểu lầm",
+        "example": "説明を聞いて、誤解が解けました。",
+        "exampleMeaning": "Sau khi nghe giải thích, sự hiểu lầm đã được tháo gỡ."
+      },
+      {
+        "japanese": "偏見",
+        "reading": "へんけん",
+        "meaning": "định kiến"
+      },
+      {
+        "japanese": "価値観",
+        "reading": "かちかん",
+        "meaning": "quan niệm về giá trị"
+      },
+      {
+        "japanese": "意欲",
+        "reading": "いよく",
+        "meaning": "ý chí, động lực muốn làm"
+      },
+      {
+        "japanese": "姿勢",
+        "reading": "しせい",
+        "meaning": "tư thế, thái độ tiếp cận"
+      },
+      {
+        "japanese": "柔軟",
+        "reading": "じゅうなん",
+        "meaning": "mềm dẻo, linh hoạt"
+      },
+      {
+        "japanese": "慎重",
+        "reading": "しんちょう",
+        "meaning": "thận trọng",
+        "example": "重要なことなので、慎重に判断します。",
+        "exampleMeaning": "Vì đây là việc quan trọng, tôi sẽ phán đoán thận trọng."
+      },
+      {
+        "japanese": "適切",
+        "reading": "てきせつ",
+        "meaning": "thích hợp"
+      },
+      {
+        "japanese": "妥当",
+        "reading": "だとう",
+        "meaning": "thỏa đáng, hợp lý"
+      },
+      {
+        "japanese": "明確",
+        "reading": "めいかく",
+        "meaning": "rõ ràng",
+        "example": "役割を明確にすることが大切です。",
+        "exampleMeaning": "Làm rõ vai trò là điều quan trọng."
+      },
+      {
+        "japanese": "曖昧",
+        "reading": "あいまい",
+        "meaning": "mơ hồ, không rõ ràng"
+      },
+      {
+        "japanese": "具体的",
+        "reading": "ぐたいてき",
+        "meaning": "cụ thể"
+      },
+      {
+        "japanese": "抽象的",
+        "reading": "ちゅうしょうてき",
+        "meaning": "trừu tượng"
+      },
+      {
+        "japanese": "客観的",
+        "reading": "きゃっかんてき",
+        "meaning": "khách quan"
+      },
+      {
+        "japanese": "積極的",
+        "reading": "せっきょくてき",
+        "meaning": "tích cực, chủ động"
+      },
+      {
+        "japanese": "消極的",
+        "reading": "しょうきょくてき",
+        "meaning": "thụ động, thiếu chủ động"
+      },
+      {
+        "japanese": "維持する",
+        "reading": "いじする",
+        "meaning": "duy trì"
+      },
+      {
+        "japanese": "促進する",
+        "reading": "そくしんする",
+        "meaning": "thúc đẩy"
+      },
+      {
+        "japanese": "実施する",
+        "reading": "じっしする",
+        "meaning": "thực hiện, triển khai"
+      },
+      {
+        "japanese": "達成する",
+        "reading": "たっせいする",
+        "meaning": "đạt được"
+      },
+      {
+        "japanese": "把握する",
+        "reading": "はあくする",
+        "meaning": "nắm bắt, hiểu rõ"
+      },
+      {
+        "japanese": "補う",
+        "reading": "おぎなう",
+        "meaning": "bổ sung, bù đắp"
+      },
+      {
+        "japanese": "省く",
+        "reading": "はぶく",
+        "meaning": "lược bỏ, tiết kiệm"
+      },
+      {
+        "japanese": "備える",
+        "reading": "そなえる",
+        "meaning": "chuẩn bị để ứng phó; trang bị"
+      },
+      {
+        "japanese": "取り組む",
+        "reading": "とりくむ",
+        "meaning": "bắt tay vào giải quyết",
+        "example": "チーム全体で課題に取り組んでいます。",
+        "exampleMeaning": "Cả nhóm đang cùng giải quyết vấn đề."
+      },
+      {
+        "japanese": "見直す",
+        "reading": "みなおす",
+        "meaning": "xem xét lại",
+        "example": "時間の使い方を見直しました。",
+        "exampleMeaning": "Tôi đã xem xét lại cách sử dụng thời gian."
+      },
+      {
+        "japanese": "見込む",
+        "reading": "みこむ",
+        "meaning": "dự tính, kỳ vọng"
+      },
+      {
+        "japanese": "生かす",
+        "reading": "いかす",
+        "meaning": "tận dụng, phát huy"
+      },
+      {
+        "japanese": "乗り越える",
+        "reading": "のりこえる",
+        "meaning": "vượt qua"
+      },
+      {
+        "japanese": "問い合わせる",
+        "reading": "といあわせる",
+        "meaning": "liên hệ hỏi thông tin"
+      },
+      {
+        "japanese": "断定する",
+        "reading": "だんていする",
+        "meaning": "khẳng định dứt khoát"
+      }
+    ]
+  },
+  {
+    "id": "vocab-n1-core",
+    "level": "N1",
+    "words": [
+      {
+        "japanese": "概念",
+        "reading": "がいねん",
+        "meaning": "khái niệm",
+        "example": "この概念を具体例で説明します。",
+        "exampleMeaning": "Tôi sẽ giải thích khái niệm này bằng ví dụ cụ thể."
+      },
+      {
+        "japanese": "理念",
+        "reading": "りねん",
+        "meaning": "lý tưởng, nguyên lý chỉ đạo"
+      },
+      {
+        "japanese": "見解",
+        "reading": "けんかい",
+        "meaning": "quan điểm, cách nhìn nhận",
+        "example": "専門家の見解を参考にしました。",
+        "exampleMeaning": "Tôi đã tham khảo quan điểm của chuyên gia."
+      },
+      {
+        "japanese": "見識",
+        "reading": "けんしき",
+        "meaning": "kiến thức và khả năng nhận định"
+      },
+      {
+        "japanese": "洞察",
+        "reading": "どうさつ",
+        "meaning": "sự nhìn thấu bản chất"
+      },
+      {
+        "japanese": "認識",
+        "reading": "にんしき",
+        "meaning": "sự nhận thức"
+      },
+      {
+        "japanese": "認知",
+        "reading": "にんち",
+        "meaning": "sự nhận biết, nhận thức"
+      },
+      {
+        "japanese": "推論",
+        "reading": "すいろん",
+        "meaning": "sự suy luận"
+      },
+      {
+        "japanese": "推測",
+        "reading": "すいそく",
+        "meaning": "sự phỏng đoán"
+      },
+      {
+        "japanese": "仮説",
+        "reading": "かせつ",
+        "meaning": "giả thuyết"
+      },
+      {
+        "japanese": "根拠",
+        "reading": "こんきょ",
+        "meaning": "căn cứ, cơ sở lập luận",
+        "example": "その判断の根拠を示してください。",
+        "exampleMeaning": "Hãy trình bày căn cứ của phán đoán đó."
+      },
+      {
+        "japanese": "論拠",
+        "reading": "ろんきょ",
+        "meaning": "luận cứ"
+      },
+      {
+        "japanese": "論点",
+        "reading": "ろんてん",
+        "meaning": "điểm cần bàn luận"
+      },
+      {
+        "japanese": "論旨",
+        "reading": "ろんし",
+        "meaning": "ý chính của lập luận"
+      },
+      {
+        "japanese": "趣旨",
+        "reading": "しゅし",
+        "meaning": "mục đích, ý định chính"
+      },
+      {
+        "japanese": "主旨",
+        "reading": "しゅし",
+        "meaning": "nội dung cốt lõi"
+      },
+      {
+        "japanese": "経緯",
+        "reading": "けいい",
+        "meaning": "diễn biến, quá trình dẫn đến sự việc",
+        "example": "担当者が問題の経緯を説明しました。",
+        "exampleMeaning": "Người phụ trách đã giải thích diễn biến của vấn đề."
+      },
+      {
+        "japanese": "背景",
+        "reading": "はいけい",
+        "meaning": "bối cảnh"
+      },
+      {
+        "japanese": "要因",
+        "reading": "よういん",
+        "meaning": "yếu tố dẫn đến kết quả",
+        "example": "複数の要因が結果に影響しました。",
+        "exampleMeaning": "Nhiều yếu tố đã ảnh hưởng đến kết quả."
+      },
+      {
+        "japanese": "要旨",
+        "reading": "ようし",
+        "meaning": "ý chính, bản tóm tắt"
+      },
+      {
+        "japanese": "兆候",
+        "reading": "ちょうこう",
+        "meaning": "dấu hiệu báo trước"
+      },
+      {
+        "japanese": "傾向",
+        "reading": "けいこう",
+        "meaning": "xu hướng"
+      },
+      {
+        "japanese": "動向",
+        "reading": "どうこう",
+        "meaning": "diễn biến, chiều hướng vận động"
+      },
+      {
+        "japanese": "推移",
+        "reading": "すいい",
+        "meaning": "sự biến chuyển theo thời gian"
+      },
+      {
+        "japanese": "変遷",
+        "reading": "へんせん",
+        "meaning": "sự biến đổi qua các thời kỳ"
+      },
+      {
+        "japanese": "過程",
+        "reading": "かてい",
+        "meaning": "quá trình"
+      },
+      {
+        "japanese": "経過",
+        "reading": "けいか",
+        "meaning": "diễn tiến, thời gian đã trôi qua"
+      },
+      {
+        "japanese": "是正",
+        "reading": "ぜせい",
+        "meaning": "sự chấn chỉnh, sửa cho đúng",
+        "example": "不公平な制度を是正する必要があります。",
+        "exampleMeaning": "Cần phải chấn chỉnh chế độ bất công."
+      },
+      {
+        "japanese": "是非",
+        "reading": "ぜひ",
+        "meaning": "đúng sai; nhất định"
+      },
+      {
+        "japanese": "措置",
+        "reading": "そち",
+        "meaning": "biện pháp xử lý"
+      },
+      {
+        "japanese": "施策",
+        "reading": "しさく",
+        "meaning": "biện pháp chính sách cụ thể"
+      },
+      {
+        "japanese": "指針",
+        "reading": "ししん",
+        "meaning": "kim chỉ nam, định hướng"
+      },
+      {
+        "japanese": "基盤",
+        "reading": "きばん",
+        "meaning": "nền tảng, cơ sở"
+      },
+      {
+        "japanese": "基準",
+        "reading": "きじゅん",
+        "meaning": "tiêu chuẩn"
+      },
+      {
+        "japanese": "規範",
+        "reading": "きはん",
+        "meaning": "chuẩn mực"
+      },
+      {
+        "japanese": "指標",
+        "reading": "しひょう",
+        "meaning": "chỉ số, tiêu chí đánh giá"
+      },
+      {
+        "japanese": "格差",
+        "reading": "かくさ",
+        "meaning": "sự chênh lệch"
+      },
+      {
+        "japanese": "弊害",
+        "reading": "へいがい",
+        "meaning": "tác hại phát sinh"
+      },
+      {
+        "japanese": "恩恵",
+        "reading": "おんけい",
+        "meaning": "ơn ích, lợi ích được hưởng"
+      },
+      {
+        "japanese": "配慮",
+        "reading": "はいりょ",
+        "meaning": "sự quan tâm cân nhắc cho người khác"
+      },
+      {
+        "japanese": "懸念",
+        "reading": "けねん",
+        "meaning": "mối lo ngại",
+        "example": "安全性について懸念が示されました。",
+        "exampleMeaning": "Đã có ý kiến bày tỏ lo ngại về tính an toàn."
+      },
+      {
+        "japanese": "懸案",
+        "reading": "けんあん",
+        "meaning": "vấn đề còn tồn đọng"
+      },
+      {
+        "japanese": "葛藤",
+        "reading": "かっとう",
+        "meaning": "sự giằng co, mâu thuẫn nội tâm"
+      },
+      {
+        "japanese": "打開",
+        "reading": "だかい",
+        "meaning": "sự tháo gỡ bế tắc"
+      },
+      {
+        "japanese": "妥結",
+        "reading": "だけつ",
+        "meaning": "việc đạt thỏa thuận sau thương lượng"
+      },
+      {
+        "japanese": "折衷",
+        "reading": "せっちゅう",
+        "meaning": "sự dung hòa các phương án"
+      },
+      {
+        "japanese": "譲歩",
+        "reading": "じょうほ",
+        "meaning": "sự nhượng bộ",
+        "example": "双方が譲歩して、合意に達しました。",
+        "exampleMeaning": "Hai bên đã nhượng bộ và đạt được thỏa thuận."
+      },
+      {
+        "japanese": "遂行",
+        "reading": "すいこう",
+        "meaning": "sự thực thi đến cùng"
+      },
+      {
+        "japanese": "履行",
+        "reading": "りこう",
+        "meaning": "sự thực hiện nghĩa vụ, cam kết"
+      },
+      {
+        "japanese": "遵守",
+        "reading": "じゅんしゅ",
+        "meaning": "sự tuân thủ",
+        "example": "全員が規則を遵守しなければなりません。",
+        "exampleMeaning": "Mọi người đều phải tuân thủ quy định."
+      },
+      {
+        "japanese": "踏襲",
+        "reading": "とうしゅう",
+        "meaning": "sự tiếp nối cách làm có trước"
+      },
+      {
+        "japanese": "逸脱",
+        "reading": "いつだつ",
+        "meaning": "sự đi chệch chuẩn mực"
+      },
+      {
+        "japanese": "是認",
+        "reading": "ぜにん",
+        "meaning": "sự thừa nhận là đúng"
+      },
+      {
+        "japanese": "黙認",
+        "reading": "もくにん",
+        "meaning": "sự mặc nhiên chấp nhận"
+      },
+      {
+        "japanese": "容認",
+        "reading": "ようにん",
+        "meaning": "sự cho phép, chấp nhận"
+      },
+      {
+        "japanese": "排除",
+        "reading": "はいじょ",
+        "meaning": "sự loại bỏ"
+      },
+      {
+        "japanese": "撤廃",
+        "reading": "てっぱい",
+        "meaning": "sự bãi bỏ"
+      },
+      {
+        "japanese": "撤回",
+        "reading": "てっかい",
+        "meaning": "sự rút lại ý kiến, đề xuất"
+      },
+      {
+        "japanese": "抑制",
+        "reading": "よくせい",
+        "meaning": "sự kiềm chế"
+      },
+      {
+        "japanese": "緩和",
+        "reading": "かんわ",
+        "meaning": "sự nới lỏng, làm dịu",
+        "example": "混雑を緩和するために便数を増やします。",
+        "exampleMeaning": "Số chuyến sẽ được tăng để giảm tình trạng đông đúc."
+      }
+    ]
+  }
+]

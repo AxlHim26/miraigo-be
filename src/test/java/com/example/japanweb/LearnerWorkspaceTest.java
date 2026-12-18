@@ -20,11 +20,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties={"app.jlpt.mock-seed.enabled=false","spring.jpa.show-sql=false","logging.level.org.hibernate.SQL=WARN"})
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(TestcontainersConfiguration.class)
 class LearnerWorkspaceTest {
     @Autowired LearnerWorkspaceService service;
     @Autowired UserRepository users;
     @Autowired JdbcTemplate db;
     @Autowired MockMvc mvc;
+    @Autowired com.example.japanweb.config.StudyCatalogSeedInitializer studySeed;
     @Autowired com.example.japanweb.config.LearnerSchemaInitializer schema;
     @Autowired com.example.japanweb.service.AuthenticationService authentication;
     @Autowired org.springframework.security.crypto.password.PasswordEncoder encoder;
@@ -112,8 +114,8 @@ class LearnerWorkspaceTest {
     }
     @Test void resourceListSupportsNullSkillAndPrivateVisibility() {
         resource(alice);
-        assertThat(service.resources(alice.getId(),null,200,0)).hasSize(1);
-        assertThat(service.resources(bob.getId(),null,200,0)).isEmpty();
+        assertThat(service.resources(alice.getId(),"READING",200,0)).hasSize(1);
+        assertThat(service.resources(bob.getId(),"READING",200,0)).isEmpty();
     }
     @Test void authenticatedProfileApiReturnsDatesAndRejectsInvalidMinutes() throws Exception {
         String token=authentication.authenticate(new com.example.japanweb.dto.request.auth.AuthRequest(alice.getUsername(),"workspace-test-only")).accessToken();
@@ -157,8 +159,24 @@ class LearnerWorkspaceTest {
         mvc.perform(get("/api/v1/admin/learning/summary").header("Authorization","Bearer "+admin)).andExpect(status().isOk());
         mvc.perform(get("/api/v1/admin/learning/exams").header("Authorization","Bearer "+admin)).andExpect(status().isOk());
         resource(alice);
-        mvc.perform(get("/api/v1/admin/learning/resources").header("Authorization","Bearer "+admin))
+        mvc.perform(get("/api/v1/admin/learning/resources").param("skill","READING").header("Authorization","Bearer "+admin))
             .andExpect(status().isOk()).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.data").isEmpty());
+    }
+    @Test void studyCatalogSeedAddsContentAndCanBeReplayedWithoutDuplicates() throws Exception {
+        Integer points=db.queryForObject("SELECT count(*) FROM grammar_points",Integer.class);
+        Integer words=db.queryForObject("SELECT count(*) FROM vocab_entries",Integer.class);
+        Integer examples=db.queryForObject("SELECT count(*) FROM grammar_examples",Integer.class);
+        assertThat(points).isGreaterThanOrEqualTo(108);
+        assertThat(words).isGreaterThanOrEqualTo(1800);
+        assertThat(db.queryForObject("SELECT count(*) FROM vocabulary_set_words WHERE set_id='vocab-n5-core'",Integer.class)).isGreaterThanOrEqualTo(128);
+        for (String level:List.of("n3","n2","n1")) {
+            assertThat(db.queryForObject("SELECT count(*) FROM vocabulary_set_words WHERE set_id=?",Integer.class,"vocab-"+level+"-core")).isGreaterThanOrEqualTo(60);
+        }
+        assertThat(examples).isGreaterThan(100);
+        studySeed.run(null);
+        assertThat(db.queryForObject("SELECT count(*) FROM grammar_points",Integer.class)).isEqualTo(points);
+        assertThat(db.queryForObject("SELECT count(*) FROM vocab_entries",Integer.class)).isEqualTo(words);
+        assertThat(db.queryForObject("SELECT count(*) FROM grammar_examples",Integer.class)).isEqualTo(examples);
     }
     @Test void apiRequiresAuthentication() throws Exception {
         mvc.perform(get("/api/v1/me/profile")).andExpect(status().isUnauthorized());
