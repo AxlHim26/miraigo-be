@@ -16,7 +16,7 @@ import java.util.*;
 import java.util.regex.Pattern;
 
 /**
- * AI practice tools on Groq: reading passages, grammar drills, line annotation, word lookup,
+ * AI practice tools on Groq: reading passages, listening scripts, grammar drills, line annotation, word lookup,
  * sentence correction and the conversation partner. Responses keep the shapes the apps already read.
  */
 @Service
@@ -137,6 +137,88 @@ public class PracticeAiService {
                 if (!sentence.isBlank()) result.add(sentence.strip());
             }
         }
+        return result;
+    }
+
+    // ── Listening ────────────────────────────────────────────────────────────
+
+    private static final Map<String, String> LISTENING_TOPICS = Map.of(
+        "daily", "Cuộc sống hằng ngày", "shop", "Mua sắm", "school", "Trường học",
+        "travel", "Du lịch", "work", "Công việc", "family", "Gia đình");
+
+    /** A short spoken script (dialogue or monologue) the app reads aloud, with multiple-choice questions about it. */
+    public JsonNode listening(ListeningInput input) {
+        int count = input.questionCount() == null ? 3 : input.questionCount();
+        String prompt = String.join("\n",
+            "Bạn là người ra đề luyện nghe tiếng Nhật (kiểu JLPT 聴解) cho học viên Việt Nam.",
+            "Trình độ mục tiêu: " + input.level() + ". " + LEVEL_GUIDE.get(input.level()),
+            input.topic() == null ? "" : "Chủ đề bắt buộc: " + LISTENING_TOPICS.get(input.topic()) + ".",
+            "Hãy viết 1 đoạn hội thoại tự nhiên giữa 2 người (speaker \"A\" là nam, \"B\" là nữ), 6–10 lượt lời.",
+            "- Mỗi lượt lời là tiếng Nhật thuần, viết như văn nói, không chứa furigana, ngoặc, romaji hay ghi chú.",
+            "- translationVi: bản dịch tiếng Việt tự nhiên của lượt lời đó.",
+            "- Tạo đúng " + count + " câu hỏi trắc nghiệm mà người nghe chỉ trả lời được khi nghe kỹ đoạn hội thoại (chi tiết, lý do, quyết định cuối cùng...).",
+            "- Câu hỏi và 4 đáp án viết bằng TIẾNG NHẬT đúng trình độ; answerIndex là số 0..3 trỏ tới đáp án đúng.",
+            "- explanationVi: giải thích bằng tiếng Việt vì sao đáp án đúng, trích lượt lời liên quan.",
+            "Trả về đúng JSON object theo cấu trúc:",
+            "{\"title\":\"...\",\"lines\":[{\"speaker\":\"A\",\"text\":\"...\",\"translationVi\":\"...\"}],"
+                + "\"questions\":[{\"question\":\"...\",\"options\":[\"...\",\"...\",\"...\",\"...\"],\"answerIndex\":0,\"explanationVi\":\"...\"}]}");
+        for (int attempt = 0; attempt < 3; attempt++) {
+            JsonNode raw;
+            try {
+                raw = groq.json("Bạn chỉ trả về JSON hợp lệ. Không thêm giải thích.", prompt, attempt == 0 ? 0.75 : 0.4, 3600);
+            } catch (com.example.japanweb.exception.ApiException error) {
+                if (attempt == 2) throw error;
+                continue;
+            }
+            ObjectNode exercise = listeningPayload(raw, input.level(), input.topic(), count);
+            if (exercise != null) return exercise;
+        }
+        throw GroqClient.badOutput();
+    }
+
+    ObjectNode listeningPayload(JsonNode raw, String level, String topic, int count) {
+        JsonNode lines = raw.path("lines");
+        if (!lines.isArray() || lines.size() < 2 || lines.size() > 16) return null;
+        JsonNode questions = raw.path("questions");
+        if (!questions.isArray() || questions.size() < count) return null;
+
+        ObjectNode result = mapper.createObjectNode();
+        result.put("id", "listening-" + System.currentTimeMillis());
+        result.put("level", level);
+        if (topic != null) result.put("topic", topic);
+        result.put("title", text(raw, "title").isEmpty() ? "聴解" : text(raw, "title"));
+        ArrayNode script = result.putArray("lines");
+        for (JsonNode line : lines) {
+            String speaker = "B".equalsIgnoreCase(text(line, "speaker")) ? "B" : "A";
+            // The app reads this text aloud, so drop any reading aids the model added in brackets.
+            String spoken = text(line, "text").replaceAll("[(（][^)）]*[)）]", "").strip();
+            String translation = text(line, "translationVi");
+            if (spoken.isEmpty() || translation.isEmpty() || !JAPANESE.matcher(spoken).find()) return null;
+            script.addObject().put("speaker", speaker).put("text", spoken).put("translationVi", translation);
+        }
+
+        ArrayNode out = result.putArray("questions");
+        for (int index = 0; index < count; index++) {
+            JsonNode question = questions.get(index);
+            String prompt = text(question, "question"), explanation = text(question, "explanationVi");
+            JsonNode options = question.path("options");
+            int answer = question.path("answerIndex").asInt(-1);
+            if (prompt.isEmpty() || explanation.isEmpty() || !JAPANESE.matcher(prompt).find()
+                || !options.isArray() || options.size() != 4 || answer < 0 || answer > 3) return null;
+            List<String> values = new ArrayList<>();
+            for (JsonNode option : options) values.add(option.asText("").strip());
+            if (values.contains("") || new HashSet<>(values).size() != 4) return null;
+            String right = values.get(answer);
+            Collections.shuffle(values, RANDOM); // models favour the first option for the right answer
+            ObjectNode item = out.addObject();
+            item.put("id", "q-" + (index + 1));
+            item.put("question", prompt);
+            ArrayNode choices = item.putArray("options");
+            for (int option = 0; option < 4; option++) choices.addObject().put("id", OPTION_IDS[option]).put("text", values.get(option));
+            item.put("correctOptionId", OPTION_IDS[values.indexOf(right)]);
+            item.put("explanationVi", explanation);
+        }
+        result.put("createdAt", Instant.now().toString());
         return result;
     }
 

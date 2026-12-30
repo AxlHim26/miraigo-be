@@ -1,6 +1,8 @@
 package com.example.japanweb.controller;
 
 import com.example.japanweb.dto.common.ApiResponse;
+import com.example.japanweb.exception.ApiException;
+import com.example.japanweb.exception.ErrorCode;
 import com.example.japanweb.service.StudyProviderClient;
 import com.example.japanweb.service.ai.PracticeAiService;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -44,6 +46,9 @@ public class PracticeToolsController {
                                @NotBlank @Size(max = 250) String structure,
                                @NotBlank @Pattern(regexp = "choice|order|particle") String type,
                                @NotNull @Min(5) @Max(20) Integer questionCount) {}
+    public record ListeningInput(@NotBlank @Pattern(regexp = "N[1-5]") String level,
+                                 @Pattern(regexp = "daily|shop|school|travel|work|family") String topic,
+                                 @Min(3) @Max(5) Integer questionCount) {}
     public record AnnotateInput(@NotEmpty @Size(max = 30) List<@NotBlank @Size(max = 1000) String> lines) {}
     public record WordInput(@NotBlank @Size(max = 30) String word, @NotBlank @Size(max = 400) String context) {}
     public record ChatSettings(@NotBlank @Pattern(regexp = "N[1-5]") String proficiencyLevel,
@@ -65,6 +70,12 @@ public class PracticeToolsController {
     @PostMapping("/grammar/generate")
     public ApiResponse<JsonNode> generateGrammar(@Valid @RequestBody GrammarInput input) {
         return ApiResponse.success(ai.available() ? ai.grammar(input) : client.json(endpoint("/api/practice/grammar/generate"), input));
+    }
+
+    @PostMapping("/listening/generate")
+    public ApiResponse<JsonNode> generateListening(@Valid @RequestBody ListeningInput input) {
+        if (!ai.available()) throw new ApiException(ErrorCode.SERVICE_UNAVAILABLE, "Chưa cấu hình AI (GROQ_API_KEY) nên chưa tạo được bài nghe.");
+        return ApiResponse.success(ai.listening(input));
     }
 
     @PostMapping("/reading/annotate")
