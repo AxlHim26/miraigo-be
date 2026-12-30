@@ -48,7 +48,8 @@ public class PracticeToolsController {
                                @NotNull @Min(5) @Max(20) Integer questionCount) {}
     public record ListeningInput(@NotBlank @Pattern(regexp = "N[1-5]") String level,
                                  @Pattern(regexp = "daily|shop|school|travel|work|family") String topic,
-                                 @Min(3) @Max(5) Integer questionCount) {}
+                                 @Pattern(regexp = "short|medium|long") String length,
+                                 @Min(3) @Max(10) Integer questionCount) {}
     public record AnnotateInput(@NotEmpty @Size(max = 30) List<@NotBlank @Size(max = 1000) String> lines) {}
     public record WordInput(@NotBlank @Size(max = 30) String word, @NotBlank @Size(max = 400) String context) {}
     public record ChatSettings(@NotBlank @Pattern(regexp = "N[1-5]") String proficiencyLevel,

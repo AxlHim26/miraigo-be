@@ -146,14 +146,19 @@ public class PracticeAiService {
         "daily", "Cuộc sống hằng ngày", "shop", "Mua sắm", "school", "Trường học",
         "travel", "Du lịch", "work", "Công việc", "family", "Gia đình");
 
+    private static final Map<String, int[]> LISTENING_TURNS = Map.of("short", new int[]{8, 10}, "medium", new int[]{12, 16}, "long", new int[]{18, 24});
+
     /** A short spoken script (dialogue or monologue) the app reads aloud, with multiple-choice questions about it. */
     public JsonNode listening(ListeningInput input) {
         int count = input.questionCount() == null ? 3 : input.questionCount();
+        int[] turns = LISTENING_TURNS.get(input.length() == null ? "medium" : input.length());
+        int tokens = Math.min(8000, 1500 + turns[1] * 160 + count * 380);
         String prompt = String.join("\n",
             "Bạn là người ra đề luyện nghe tiếng Nhật (kiểu JLPT 聴解) cho học viên Việt Nam.",
             "Trình độ mục tiêu: " + input.level() + ". " + LEVEL_GUIDE.get(input.level()),
             input.topic() == null ? "" : "Chủ đề bắt buộc: " + LISTENING_TOPICS.get(input.topic()) + ".",
-            "Hãy viết 1 đoạn hội thoại tự nhiên giữa 2 người (speaker \"A\" là nam, \"B\" là nữ), 6–10 lượt lời.",
+            "Hãy viết 1 đoạn hội thoại tự nhiên giữa 2 người (speaker \"A\" là nam, \"B\" là nữ), " + turns[0] + "–" + turns[1] + " lượt lời.",
+            "- Mỗi lượt lời có 1–3 câu, có diễn biến rõ ràng (đặt vấn đề, trao đổi chi tiết như giờ giấc, số lượng, địa điểm, lý do, rồi đi đến quyết định).",
             "- Mỗi lượt lời là tiếng Nhật thuần, viết như văn nói, không chứa furigana, ngoặc, romaji hay ghi chú.",
             "- translationVi: bản dịch tiếng Việt tự nhiên của lượt lời đó.",
             "- Tạo đúng " + count + " câu hỏi trắc nghiệm mà người nghe chỉ trả lời được khi nghe kỹ đoạn hội thoại (chi tiết, lý do, quyết định cuối cùng...).",
@@ -165,20 +170,21 @@ public class PracticeAiService {
         for (int attempt = 0; attempt < 3; attempt++) {
             JsonNode raw;
             try {
-                raw = groq.json("Bạn chỉ trả về JSON hợp lệ. Không thêm giải thích.", prompt, attempt == 0 ? 0.75 : 0.4, 3600);
+                raw = groq.json("Bạn chỉ trả về JSON hợp lệ. Không thêm giải thích.", prompt, attempt == 0 ? 0.75 : 0.4, tokens);
             } catch (com.example.japanweb.exception.ApiException error) {
                 if (attempt == 2) throw error;
                 continue;
             }
             ObjectNode exercise = listeningPayload(raw, input.level(), input.topic(), count);
-            if (exercise != null) return exercise;
+            // A script far shorter than asked for is retried; the last attempt keeps whatever is valid.
+            if (exercise != null && (exercise.path("lines").size() >= turns[0] - 2 || attempt == 2)) return exercise;
         }
         throw GroqClient.badOutput();
     }
 
     ObjectNode listeningPayload(JsonNode raw, String level, String topic, int count) {
         JsonNode lines = raw.path("lines");
-        if (!lines.isArray() || lines.size() < 2 || lines.size() > 16) return null;
+        if (!lines.isArray() || lines.size() < 2 || lines.size() > 30) return null;
         JsonNode questions = raw.path("questions");
         if (!questions.isArray() || questions.size() < count) return null;
 
